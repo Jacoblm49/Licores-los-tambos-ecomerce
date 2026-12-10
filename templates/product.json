@@ -1,0 +1,177 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "1796766443c7806fdb": {
+      "type": "_blocks",
+      "blocks": {
+        "ai_gen_block_12cce8f_HFJ7P6": {
+          "type": "ai_gen_block_12cce8f",
+          "settings": {
+            "heading": "Un sabor inolvidable",
+            "fill_image": "shopify://shop_images/bannerVinos1.jpg",
+            "background_color": "#171717",
+            "text_color": "#171717",
+            "text_size": 76,
+            "alignment": "left",
+            "desktop_width_percent": 100
+          },
+          "blocks": {}
+        }
+      },
+      "block_order": [
+        "ai_gen_block_12cce8f_HFJ7P6"
+      ],
+      "settings": {}
+    },
+    "tpt_breadcrumb_M4rG9t": {
+      "type": "tpt-breadcrumb",
+      "name": "Tpt - Breadcrumb",
+      "settings": {
+        "text_color": "#551218",
+        "link_color": "#000000",
+        "divider_color": "#000000",
+        "show_as_badge": false,
+        "text_background": "",
+        "link_background": "",
+        "divider": "slash",
+        "content_full_width": false,
+        "content_max_width": 1300,
+        "padding_desktop": 24,
+        "padding_tablet_mobile": 24,
+        "margin_desktop": 0,
+        "margin_tablet_mobile": 0,
+        "use_home_icon": false,
+        "content_home": "Home",
+        "content_collection_all": "Shop",
+        "content_list_collection": "List Collection",
+        "content_search_breadcrumb": "Search for:",
+        "content_search_title": "Search",
+        "content_cart": "Cart",
+        "content_account_title": "Your Account",
+        "content_orders_title": "Order history",
+        "content_signup": "Sign Up",
+        "content_signin": "Sign In",
+        "content_active_account": "Activate account"
+      }
+    },
+    "main": {
+      "type": "main-product",
+      "blocks": {
+        "vendor": {
+          "type": "text",
+          "settings": {
+            "text": "{{ product.vendor }}",
+            "text_style": "uppercase"
+          }
+        },
+        "title": {
+          "type": "title",
+          "settings": {}
+        },
+        "price": {
+          "type": "price",
+          "settings": {}
+        },
+        "variant_picker": {
+          "type": "variant_picker",
+          "settings": {
+            "picker_type": "button",
+            "swatch_shape": "circle"
+          }
+        },
+        "quantity_selector": {
+          "type": "quantity_selector",
+          "settings": {}
+        },
+        "buy_buttons": {
+          "type": "buy_buttons",
+          "disabled": true,
+          "settings": {
+            "show_dynamic_checkout": false,
+            "show_gift_card_recipient": false,
+            "show_physical_stores": false
+          }
+        },
+        "description": {
+          "type": "description",
+          "settings": {}
+        },
+        "share": {
+          "type": "share",
+          "settings": {
+            "share_label": "Share"
+          }
+        }
+      },
+      "block_order": [
+        "vendor",
+        "title",
+        "price",
+        "variant_picker",
+        "quantity_selector",
+        "buy_buttons",
+        "description",
+        "share"
+      ],
+      "settings": {
+        "enable_sticky_info": true,
+        "color_scheme": "scheme-1",
+        "media_size": "small",
+        "constrain_to_viewport": false,
+        "media_fit": "contain",
+        "gallery_layout": "thumbnail_slider",
+        "mobile_thumbnails": "show",
+        "media_position": "left",
+        "image_zoom": "none",
+        "hide_variants": true,
+        "enable_video_looping": false,
+        "padding_top": 36,
+        "padding_bottom": 12
+      }
+    },
+    "disclosures": {
+      "type": "disclosures",
+      "settings": {
+        "heading": "Divulgaciones",
+        "heading_size": "h2",
+        "open_by_default": false,
+        "color_scheme": "",
+        "padding_top": 36,
+        "padding_bottom": 0
+      }
+    },
+    "related-products": {
+      "type": "related-products",
+      "settings": {
+        "heading": "You may also like",
+        "heading_size": "h2",
+        "products_to_show": 4,
+        "columns_desktop": 4,
+        "columns_mobile": "2",
+        "color_scheme": "scheme-1",
+        "image_ratio": "square",
+        "image_shape": "default",
+        "show_secondary_image": true,
+        "show_vendor": false,
+        "show_rating": false,
+        "padding_top": 36,
+        "padding_bottom": 28
+      }
+    }
+  },
+  "order": [
+    "1796766443c7806fdb",
+    "tpt_breadcrumb_M4rG9t",
+    "main",
+    "disclosures",
+    "related-products"
+  ]
+}

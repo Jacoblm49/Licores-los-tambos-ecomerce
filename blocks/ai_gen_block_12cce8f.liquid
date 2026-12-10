@@ -1,0 +1,120 @@
+{% doc %}
+  @prompt
+    Texto grande en negrita relleno con una imagen. Incluye un ajuste para controlar el color de fondo.
+{% enddoc %}
+{% assign ai_gen_id = block.id | replace: '_', '' | downcase %}
+
+{% style %}
+  .ai-image-fill-text-{{ ai_gen_id }} {
+    display: block;
+    width: {{ block.settings.desktop_width_percent }}%;
+    max-width: 100%;
+    padding: 28px;
+    background-color: {{ block.settings.background_color }};
+    text-align: {{ block.settings.alignment }};
+  }
+
+  .ai-image-fill-text-{{ ai_gen_id }}__heading {
+    margin: 0;
+    color: {{ block.settings.text_color }};
+    font-family: {{ settings.type_header_font.family }}, {{ settings.type_header_font.fallback_families }};
+    font-size: clamp(2rem, {{ block.settings.text_size }}px, 12vw);
+    font-weight: 700;
+    line-height: 0.98;
+    letter-spacing: -0.04em;
+  }
+
+  {% if block.settings.fill_image != blank %}
+    .ai-image-fill-text-{{ ai_gen_id }}__heading {
+      background-image: url('{{ block.settings.fill_image | image_url: width: 1600 }}');
+      background-size: cover;
+      background-position: center;
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+      -webkit-text-fill-color: transparent;
+    }
+  {% endif %}
+
+  @media screen and (max-width: 749px) {
+    .ai-image-fill-text-{{ ai_gen_id }} {
+      padding: 20px;
+    }
+    .ai-image-fill-text-{{ ai_gen_id }}__heading {
+      font-size: clamp(2rem, {{ block.settings.text_size | times: 0.65 }}px, 14vw);
+    }
+  }
+{% endstyle %}
+
+<div class="ai-image-fill-text-{{ ai_gen_id }}" {{ block.shopify_attributes }}>
+  <h2 class="ai-image-fill-text-{{ ai_gen_id }}__heading">{{ block.settings.heading | escape }}</h2>
+</div>
+
+{% schema %}
+{
+  "name": "Texto con imagen",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Texto",
+      "default": "Un sabor inolvidable"
+    },
+    {
+      "type": "image_picker",
+      "id": "fill_image",
+      "label": "Imagen de relleno"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Color de fondo",
+      "default": "#f3f3f3"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Color de texto alternativo",
+      "default": "#171717"
+    },
+    {
+      "type": "range",
+      "id": "text_size",
+      "label": "Tamaño del texto",
+      "min": 32,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "default": 72
+    },
+    {
+      "type": "select",
+      "id": "alignment",
+      "label": "Alineación",
+      "options": [
+        { "value": "left", "label": "Izquierda" },
+        { "value": "center", "label": "Centro" },
+        { "value": "right", "label": "Derecha" }
+      ],
+      "default": "center"
+    },
+    {
+      "type": "range",
+      "id": "desktop_width_percent",
+      "label": "Ancho en escritorio",
+      "min": 50,
+      "max": 100,
+      "step": 5,
+      "unit": "%",
+      "default": 100
+    }
+  ],
+  "presets": [
+    {
+      "name": "Texto con imagen"
+    }
+  ],
+  "tag": null,
+  "class": "image-fill-text-block"
+}
+{% endschema %}

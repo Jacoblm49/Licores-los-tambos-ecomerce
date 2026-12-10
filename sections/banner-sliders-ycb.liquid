@@ -1,0 +1,196 @@
+{% schema %}
+{
+  "name": "Banner sliders",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "auto_rotate",
+      "label": "Activar rotación automática",
+      "default": true
+    }
+  ],
+  "blocks": [
+    {
+      "type": "banner",
+      "name": "Banner",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "desktop_image",
+          "label": "Imagen para escritorio"
+        },
+        {
+          "type": "image_picker",
+          "id": "mobile_image",
+          "label": "Imagen para móviles"
+        },
+        {
+          "type": "text",
+          "id": "alt",
+          "label":"Atributo alt para SEO"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Enlace del banner"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "bannerSliders",
+      "category": "custom sections",
+      "blocks": [
+        {
+          "type": "banner"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}
+
+<div class="ycb-slider">
+  <div class="ycb-slider-container">
+    {% for block in section.blocks %}
+      <div class="ycb-slider-slide">
+        {%- assign link = block.settings.link | strip -%}
+        {% if link != "" %}
+              <a href="{{ link }}" target="_blank">
+                <picture class="ycb-picture">
+                  <!-- Imagen para Desktop -->
+                  <source class="ycb-picture-source" media="(min-width: 750px)" srcset="{{ block.settings.desktop_image | image_url: width: 3000 }} 2000w">
+                  <!-- Imagen para Mobile -->
+                  <img class="ycb-picture-img" src="{{ block.settings.mobile_image | image_url: width: 600 }}" alt="{{ block.settings.alt }}" >
+                </picture>
+              </a>
+          {% else %}
+                 <picture class="ycb-picture">
+                  <!-- Imagen para Desktop -->
+                  <source class="ycb-picture-source" media="(min-width: 750px)" srcset="{{ block.settings.desktop_image | image_url: width: 3000 }} 2000w">
+                  <!-- Imagen para Mobile -->
+                  <img class="ycb-picture-img" src="{{ block.settings.mobile_image | image_url: width: 600 }}" alt="{{ block.settings.alt }}">
+                </picture>
+        {% endif %}
+
+      </div>
+    {% endfor %}
+  </div>
+
+  <!-- Botones circulares para navegación -->
+  {% if section.blocks.size != 1 %}
+    <div class="ycb-slider-nav">
+      {% for i in (1..section.blocks.size) %}
+        <button class="ycb-slider-dot" data-slide="{{ i }}"></button>
+      {% endfor %}
+    </div>
+  {% endif %}
+  
+</div>
+
+<style>
+  /* Full-bleed: escapa el contenedor del tema y ocupa 100vw siempre */
+  .ycb-slider {
+    position: relative;
+    overflow: hidden;
+    width: 100vw;
+    left: 50%;
+    right: 50%;
+    margin-left: -50vw;
+    margin-right: -50vw;
+  }
+
+  .ycb-slider-container {
+    width: 100%;
+    display: flex;
+    transition: transform 1s ease;  /* Usamos "transform" para mover las diapositivas */
+    align-items: center;
+  }
+
+  .ycb-slider-slide {
+    flex: 0 0 100%;
+    justify-content: center;
+    align-items: center;
+    height: 100%;  /* Aseguramos que el slide ocupe toda la altura */
+  }
+
+  /* Imagen responsiva: siempre ancho completo */
+  .ycb-picture {
+    display: block;
+    width: 100%;
+  }
+
+  .ycb-picture-img {
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: cover;  /* Mantiene la proporción de la imagen sin deformarse */
+  }
+
+  /* Estilos para los botones circulares */
+  .ycb-slider-nav {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+  }
+
+  .ycb-slider-dot {
+    width: 12px;
+    height: 12px;
+    margin: 0 5px;
+    border-radius: 50%;
+    background-color: #ffffffa8;
+    border: none;
+    cursor: pointer;
+  }
+
+  .ycb-slider-dot.active {
+    background-color: #1f335f; /* Color para el botón activo */
+  }
+</style>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    const slides = document.querySelectorAll('.ycb-slider-slide');
+    const navDots = document.querySelectorAll('.ycb-slider-dot');
+    const totalSlides = slides.length;
+    let currentSlide = 0;
+
+    // Muestra la diapositiva actual
+    function showSlide(index) {
+      const container = document.querySelector('.ycb-slider-container');
+      container.style.transform = 'translateX(' + (-index * 100) + '%)';
+      navDots.forEach((dot, idx) => {
+        if (idx === index) {
+          dot.classList.add('active');
+        } else {
+          dot.classList.remove('active');
+        }
+      });
+    }
+
+    // Función de rotación automática (cambia cada 4 segundos)
+    function rotateSlides() {
+      currentSlide = (currentSlide + 1) % (totalSlides); // Avanzar al siguiente slide
+      showSlide(currentSlide);
+    }
+
+    // Iniciar la rotación automática
+    setInterval(rotateSlides, 4000); // 4 segundos (4000 milisegundos)
+
+    // Navegación manual al hacer clic en los puntos
+    navDots.forEach((dot) => {
+      dot.addEventListener('click', function() {
+        const index = parseInt(dot.getAttribute('data-slide')) - 1;
+        currentSlide = index;
+        showSlide(currentSlide);
+      });
+    });
+
+    // Iniciar el slider en la primera diapositiva
+    showSlide(currentSlide);
+  });
+</script>

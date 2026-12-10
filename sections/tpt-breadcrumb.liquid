@@ -1,0 +1,546 @@
+
+
+{% comment %} Section layout style {% endcomment %}
+{{ 'tpt-section.css' | asset_url | stylesheet_tag }}
+
+{% comment %} Section configuration {% endcomment %}
+
+{% style %}
+  #TptBreadcrumbContainer--{{ section.id }} .tpt-section-body {
+    color: {{ section.settings.text_color }};
+    padding: 0 1rem;
+  }
+  #TptBreadcrumbContainer--{{ section.id }} .tpt-breadcrumb-nav-container  {
+    display: flex;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+    font-size: 1.4rem;
+    line-height: 1.4rem;
+    font-weight: 500;
+  }
+  #TptBreadcrumbContainer--{{ section.id }} .tpt-breadcrumb-nav-container a  {
+    color: {{ section.settings.link_color }};
+  }
+  #TptBreadcrumbContainer--{{ section.id }} .tpt-breadcrumb-divider {
+    padding-left: 1rem;
+    padding-right: 1rem;
+    color: {{ section.settings.divider_color }};
+  }
+  
+  {% if section.settings.show_as_badge %}
+    
+    #TptBreadcrumbContainer--{{ section.id }} .tpt-breadcrumb-divider {
+      padding-top: 5px;
+    }
+    #TptBreadcrumbContainer--{{ section.id }} .tpt-item-list-el {
+      border-radius: 13px;
+      padding: 5px 10px 2px;
+      margin-bottom: 5px;
+      min-height: 25px;
+    }
+    #TptBreadcrumbContainer--{{ section.id }} .tpt-item-list-el:last-of-type {
+      {% if section.settings.text_background %}
+        background-color: {{ section.settings.text_background }};
+      {% endif %}
+    }
+    #TptBreadcrumbContainer--{{ section.id }} .tpt-item-list-el:not(:last-of-type) {
+      {% if section.settings.link_background %}
+        background-color: {{ section.settings.link_background }};
+      {% endif %}
+    }
+  {% endif %}
+{% endstyle %}
+
+{%- capture tpt_breadcrumb_content -%}
+  {% if section.settings.divider == 'slash' %}
+    /
+  {% else  %} 
+    {% if section.settings.divider == 'chevron' %}
+      <svg width="8" height="14" viewBox="0 0 8 13" fill="none" xmlns="http://www.w3.org/2000/svg" >
+        <path d="M1.5 1.5L6.5 6.5L1.5 11.5" stroke="{{ section.settings.divider_color }}" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    {% endif %}
+  {% endif %}
+{%- endcapture -%}
+{%- capture tpt_breadcrumb_divider -%}
+  <span class="tpt-breadcrumb-divider">{{ tpt_breadcrumb_content }}</span>
+{%- endcapture -%}
+   
+{%- render 'tpt-section-setting', section: section -%}
+
+  <div class="tpt-section_container color-{{ section.settings.color_scheme }} gradient"
+    id="TptBreadcrumbContainer--{{ section.id }}"
+    >
+    <div class="tpt-section_content" style="padding-left: 0px; padding-right: 0px;">
+      {% comment %} Section header {% endcomment %}
+      {%- render 'tpt-section-header', section: section -%}
+
+      <div class="tpt-section-body">
+        {% comment %} Section body {% endcomment %}
+          <div class="tpt-breadcrumbs-content">
+            <div class="container">
+              <nav class="tpt-breadcrumb-nav {% if request.page_type == blank %} tpt-breadcrumb-nav__no-template{% endif %}" aria-label="breadcrumbs">
+                <span itemscope itemtype="http://schema.org/BreadcrumbList" class="tpt-breadcrumb-nav-container">
+                  <span class="tpt-item-list-el" itemprop="itemListElement" itemscope itemtype="http://schema.org/ListItem">
+                    <a href="{{ routes.root_url }}" itemprop="item" title="Home">
+                      <span itemprop="name">
+                        {% if section.settings.use_home_icon %}
+                          <svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg" style="margin-top: -2px;">
+                            <path fill-rule="evenodd" clip-rule="evenodd" d="M8.29341 0.292786C8.48094 0.105315 8.73524 0 9.00041 0C9.26557 0 9.51988 0.105315 9.70741 0.292786L15.7074 6.29279L17.7074 8.29279C17.8896 8.48139 17.9904 8.73399 17.9881 8.99619C17.9858 9.25838 17.8806 9.5092 17.6952 9.6946C17.5098 9.88001 17.259 9.98518 16.9968 9.98746C16.7346 9.98974 16.482 9.88894 16.2934 9.70679L16.0004 9.41379V15.9998C16.0004 16.5302 15.7897 17.0389 15.4146 17.414C15.0395 17.7891 14.5308 17.9998 14.0004 17.9998H11.0004C10.7352 17.9998 10.4808 17.8944 10.2933 17.7069C10.1058 17.5194 10.0004 17.265 10.0004 16.9998V13.9998H8.00041V16.9998C8.00041 17.265 7.89505 17.5194 7.70751 17.7069C7.51998 17.8944 7.26562 17.9998 7.00041 17.9998H4.00041C3.46997 17.9998 2.96127 17.7891 2.58619 17.414C2.21112 17.0389 2.00041 16.5302 2.00041 15.9998V9.41379L1.70741 9.70679C1.5188 9.88894 1.2662 9.98974 1.00401 9.98746C0.741809 9.98518 0.490997 9.88001 0.305589 9.6946C0.12018 9.5092 0.0150115 9.25838 0.0127331 8.99619C0.0104547 8.73399 0.111249 8.48139 0.293407 8.29279L2.29341 6.29279L8.29341 0.292786Z"
+                                fill="{{ section.settings.link_color }}"/>
+                          </svg>
+                          <span style="display: none;">
+                            {{ section.settings.content_home }}
+                          </span>
+                        {% else %}
+                          {{ section.settings.content_home }}
+                        {% endif %}
+                      </span>
+                    </a>
+                    <span itemprop="position" hidden>1</span>
+                  </span>
+                  <span class="tpt-breadcrumb-divider" id="tpt-breadcrumb-home--{{ section.id }}">{{ tpt_breadcrumb_content }}</span>
+                  {% case request.page_type %}
+                  {% when 'collection' %}
+                    {% if current_tags %}
+                      {% assign collection_url = current_tags.first | link_to_remove_tag: current_tags.first | split: 'href="' | last | split: '"' | first %}
+                      <span class="tpt-item-list-el" itemprop="itemListElement" itemscope itemtype="http://schema.org/ListItem">
+                        <a href="{{ collection_url }}" itemprop="item">
+                          <span itemprop="name">
+                            {% if collection.handle == 'all' %}
+                              {{ section.settings.content_collection_all }}
+                            {% else %}
+                              {{ collection.title }}
+                            {% endif %}
+                          </span>
+                        </a>
+                        <span itemprop="position" hidden>2</span>
+                      </span>
+                      {{ tpt_breadcrumb_divider }}
+                      <span class="tpt-item-list-el" itemprop="itemListElement" itemscope itemtype="http://schema.org/ListItem">
+                        <span itemprop="name">{{ current_tags.first }}</span>
+                        <span itemprop="position" hidden>3</span>
+                      </span>
+                    {% else %}
+                      <span class="tpt-item-list-el" itemprop="itemListElement" itemscope itemtype="http://schema.org/ListItem">
+                        <span itemprop="name">
+                          {% if collection.handle == 'all' %}
+                              {{ section.settings.content_collection_all }}
+                          {% else %}
+                            {{ collection.title }}
+                          {% endif %}
+                        </span>
+                        <span itemprop="position" hidden>2</span>
+                      </span>
+                    {% endif %}
+                  {% when 'list-collections' %}
+                    <span class="tpt-item-list-el" itemprop="itemListElement" itemscope itemtype="http://schema.org/ListItem">
+                      <span itemprop="name">{{ section.settings.content_list_collection }}</span>
+                      <span itemprop="position" hidden>2</span>
+                    </span>
+                  {% when 'product' %}
+                    <span class="tpt-item-list-el" itemprop="itemListElement" itemscope itemtype="http://schema.org/ListItem">
+                      <span itemprop="name">{{ product.title }}</span>
+                      {% assign item_prop_position = 2 %}
+                      {% if request.path contains 'collections' %}
+                        {% assign item_prop_position = 3 %}
+                      {% endif %}
+                      <span itemprop="position" hidden>{{ item_prop_position }}</span>
+                    </span>
+                  {% when 'blog' %}
+                    {% if current_tags %}
+                      <span class="tpt-item-list-el" itemprop="itemListElement" itemscope itemtype="http://schema.org/ListItem">
+                        <a href="{{ blog.url }}" itemprop="item">
+                          <span itemprop="name">{{ blog.title }}</span>
+                        </a>
+                        <span itemprop="position" hidden>2</span>
+                      </span>
+                      {{ tpt_breadcrumb_divider }}
+                      <span class="tpt-item-list-el" itemprop="itemListElement" itemscope itemtype="http://schema.org/ListItem">
+                        <span itemprop="name">{{ current_tags.first }}</span>
+                        <span itemprop="position" hidden>3</span>
+                      </span>
+                    {% else %}
+                      <span class="tpt-item-list-el" itemprop="itemListElement" itemscope itemtype="http://schema.org/ListItem">
+                        <span itemprop="name">{{ blog.title }}</span>
+                        <span itemprop="position" hidden>2</span>
+                      </span>
+                    {% endif %}
+                  {% when 'article' %}
+                    <span class="tpt-item-list-el" itemprop="itemListElement" itemscope itemtype="http://schema.org/ListItem">
+                      <a href="{{ blog.url }}" itemprop="item">
+                        <span itemprop="name">{{ blog.title }}</span>
+                      </a>
+                      <span itemprop="position" hidden>2</span>
+                    </span>
+                    {{ tpt_breadcrumb_divider }}
+                    <span class="tpt-item-list-el" itemprop="itemListElement" itemscope itemtype="http://schema.org/ListItem">
+                      <span itemprop="name">{{ article.title }}</span>
+                      <span itemprop="position" hidden>3</span>
+                    </span>
+                  {% when 'page' %}
+                    <span class="tpt-item-list-el" itemprop="itemListElement" itemscope itemtype="http://schema.org/ListItem">
+                      <span itemprop="name">{{ page.title }}</span>
+                      <span itemprop="position" hidden>2</span>
+                    </span>
+                  {% when 'search' %}
+                    <span class="tpt-item-list-el" itemprop="itemListElement" itemscope itemtype="http://schema.org/ListItem">
+                      {% if search.performed %}
+                        {%- liquid 
+                            assign search_url = search.terms | split:'product_type:'
+                            assign search_terms = search_url[0] | strip
+                        -%}
+                        <span itemscope="name">{{ section.settings.content_search_breadcrumb }}  "{{ search_terms }}"</span>
+                      {% else%}
+                        <span itemscope="name">{{ section.settings.content_search_title }}</span>
+                      {% endif%}
+                      <span itemprop="position" hidden>2</span>
+                    </span>
+                  {% when 'cart' %}
+                    <span class="tpt-item-list-el" itemprop="itemListElement" itemscope itemtype="http://schema.org/ListItem">
+                      <span itemprop="name">{{ section.settings.content_cart }}</span>
+                      <span itemprop="position" hidden>2</span>
+                    </span>
+                  {% when 'customers/account' %}
+                    <span class="tpt-item-list-el" itemprop="itemListElement" itemscope itemtype="http://schema.org/ListItem">
+                      <span itemprop="name">{{ section.settings.content_account_title }}</span>
+                      <span itemprop="position" hidden>2</span>
+                    </span>
+                  {% when 'customers/activate_account' %}
+                    <span class="tpt-item-list-el" itemprop="itemListElement" itemscope itemtype="http://schema.org/ListItem">
+                      <a href="{{ routes.account_url }}" itemprop="item">
+                        <span itemprop="name">{{ section.settings.content_account_title }}</span>
+                      </a>
+                      <span itemprop="position" hidden>2</span>
+                    </span>
+                    {{ tpt_breadcrumb_divider }}
+                    <span class="tpt-item-list-el" itemprop="itemListElement" itemscope itemtype="http://schema.org/ListItem">
+                      <span itemprop="name">{{ section.settings.content_active_account }}</span>
+                      <span itemprop="position" hidden>3</span>
+                    </span>
+                  {% when 'customers/addresses' %}
+                  	<span class="tpt-item-list-el" itemprop="itemListElement" itemscope itemtype="http://schema.org/ListItem">
+                      <a href="{{ routes.account_url }}" itemprop="item">
+                        <span itemprop="name">{{ section.settings.content_account_title }}</span>
+                      </a>
+                      <span itemprop="position" hidden>2</span>
+                    </span>
+                    {{ tpt_breadcrumb_divider }}
+                    <span class="tpt-item-list-el" itemprop="itemListElement" itemscope itemtype="http://schema.org/ListItem">
+                      <span itemprop="name">Addresses</span>
+                      <span itemprop="position" hidden>3</span>
+                    </span>
+                  {% when 'customers/order' %}
+                    <span class="tpt-item-list-el" itemprop="itemListElement" itemscope itemtype="http://schema.org/ListItem">
+                      <a href="{{ routes.account_url }}" itemprop="item">
+                        <span itemprop="name">{{ section.settings.content_account_title }}</span>
+                      </a>
+                      <span itemprop="position" hidden>2</span>
+                    </span>
+                  	{{ tpt_breadcrumb_divider }}
+                    <span class="tpt-item-list-el" itemprop="itemListElement" itemscope itemtype="http://schema.org/ListItem">
+                      <span itemprop="name">{{ section.settings.content_orders_title }}</span>
+                      <span itemprop="position" hidden>3</span>
+                    </span>
+                  {% when 'customers/login' %}
+                    <span class="tpt-item-list-el" itemprop="itemListElement" itemscope itemtype="http://schema.org/ListItem">
+                      <span itemprop="name">{{ section.settings.content_signin }}</span>
+                      <span itemprop="position" hidden>2</span>
+                    </span>
+                  {% when 'customers/register' %}
+                    <span class="tpt-item-list-el" itemprop="itemListElement" itemscope itemtype="http://schema.org/ListItem">
+                      <span itemprop="name">{{ section.settings.content_signup }}</span>
+                      <span itemprop="position" hidden>2</span>
+                    </span>
+                  {% else %}
+                    <span class="tpt-item-list-el" itemprop="itemListElement" itemscope itemtype="http://schema.org/ListItem">
+                      <span itemprop="name">{{ page_title }}</span>
+                      <span itemprop="position" hidden>2</span>
+                    </span>
+                  {% endcase %}
+                </span>
+              </nav>
+            </div>
+          </div>
+        {% comment %} End section body {% endcomment %}
+      </div>
+
+      {% comment %} Section footer {% endcomment %}
+      {%- render 'tpt-section-footer', section: section -%}
+    </div>
+  </div>
+  
+  <script>
+    /* Retrieve collection breadcrumb */
+    
+    if(sessionStorage.breadcrumb) {
+      window.breadcrumbs = {};
+      window.breadcrumbs.collection = JSON.parse(sessionStorage.breadcrumb);
+    } else {
+      {% assign found_collection = product.collections.first %}
+      {% if found_collection %}
+        window.breadcrumbs = {};
+        window.breadcrumbs.collection = {title: "{{found_collection.title}}", link: "{{found_collection.url}}"};
+      {% endif %}
+    }
+    if (window.breadcrumbs) {
+      var showCollection = false;
+      {%- if request.page_type == "product" -%}
+        var breadcrumbHTML = '<span class="tpt-item-list-el" itemprop="itemListElement" itemscope itemtype="http://schema.org/ListItem"><a href="' + window.breadcrumbs.collection.link + '" itemprop="item"><span itemprop="name">' + window.breadcrumbs.collection.title + '</span></a><span itemprop="position" hidden>2</span></span>' + `{{ tpt_breadcrumb_divider }}`;
+        var homeBreadcrumb = document.getElementById('tpt-breadcrumb-home--{{ section.id }}');
+        var productCollections = {{ product.collections | json }};
+        if (productCollections) {
+          productCollections.forEach(function(collection) {
+            if (collection.title === window.breadcrumbs.collection.title) {
+              showCollection = true;
+            }
+          });
+        }
+        if(homeBreadcrumb && showCollection) {
+          homeBreadcrumb.insertAdjacentHTML('afterend', breadcrumbHTML);
+        }
+      {%- endif -%}
+    }
+  </script>
+  
+  <script>
+    /* Add collection breadcrumb */
+    {%- if request.page_type == 'collection' -%}
+      {%- if current_tags -%}
+        {%- capture tag_handles -%}
+            {%- for tag in current_tags -%}
+              {{- tag | handle | append: '|' -}}
+            {%- endfor -%}
+        {%- endcapture -%}
+      {%- endif -%}
+      window.breadcrumbs = {
+        collection: {
+          title: {{ collection.title | json }},
+          link: "{{ shop.url }}{{ collection.url }}{%- if current_tags -%}/{{- tag_handles | split: '|' | join: '+' -}}{%- endif -%}"
+        }
+      };
+      sessionStorage.setItem("breadcrumb", JSON.stringify(window.breadcrumbs.collection));
+    {%- elsif request.page_type != 'product' -%}
+      if (sessionStorage.getItem("breadcrumb")) {
+        sessionStorage.removeItem("breadcrumb")
+      }
+    {%- endif -%}
+  </script>
+          
+
+
+
+{% schema %}
+
+{
+  "name": "Tpt - Breadcrumb",
+  "class": "section tpt-section tpt-breadcrumb-section",
+  "tag": "section",
+
+  "settings": [
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text Color",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "link_color",
+      "label": "Link Color",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "divider_color",
+      "label": "Divider Color",
+      "default": "#000000"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_as_badge",
+      "label": "Show as badge",
+      "default": false
+    },
+    {
+      "type": "color",
+      "id": "text_background",
+      "label": "Text Badge Background"
+    },
+    {
+      "type": "color",
+      "id": "link_background",
+      "label": "Link Badge Background"
+    },
+    {
+      "type": "select",
+      "id": "divider",
+      "label": "Divider",
+      "options": [
+        {
+          "value": "slash",
+          "label": "Slash (/)"
+        },
+        {
+          "value": "chevron",
+          "label": "Chevron"
+        },
+        {
+          "value": "blank",
+          "label": "Blank"
+        }
+      ],
+      "default": "slash"
+    },
+    {
+      "type": "checkbox",
+      "id": "content_full_width",
+      "label": "Content full width",
+      "default": false
+    },
+    {
+      "type": "range",
+      "id": "content_max_width",
+      "min": 1200,
+      "max": 1900,
+      "step": 20,
+      "unit": "px",
+      "label": "Content max width",
+      "default": 1440
+    },
+    {
+      "type": "range",
+      "id": "padding_desktop",
+      "min": 0,
+      "max": 200,
+      "step": 2,
+      "unit": "px",
+      "label": "Padding desktop",
+      "default": 10
+    },
+    {
+      "type": "range",
+      "id": "padding_tablet_mobile",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "label": "Padding tablet, mobile",
+      "default": 10
+    },
+    {
+      "type": "range",
+      "id": "margin_desktop",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "label": "Margin desktop",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "margin_tablet_mobile",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "label": "Margin tablet, mobile",
+      "default": 0
+    },
+    {
+      "type": "header",
+      "content": "Section content"
+    },
+    {
+      "type": "checkbox",
+      "id": "use_home_icon",
+      "label": "Use icon for home",
+      "default": false
+    },
+    {
+      "type": "text",
+      "id": "content_home",
+      "default": "Home",
+      "label": "Home title"
+    },
+    {
+      "type": "text",
+      "id": "content_collection_all",
+      "default": "Shop",
+      "label": "All collections"
+    },
+    {
+      "type": "text",
+      "id": "content_list_collection",
+      "default": "List Collection",
+      "label": "List collection"
+    },
+    {
+      "type": "text",
+      "id": "content_search_breadcrumb",
+      "default": "Search for:",
+      "label": "Search for"
+    },
+    {
+      "type": "text",
+      "id": "content_search_title",
+      "default": "Search",
+      "label": "Search title"
+    },
+    {
+      "type": "text",
+      "id": "content_cart",
+      "default": "Cart",
+      "label": "Cart title"
+    },
+    {
+      "type": "text",
+      "id": "content_account_title",
+      "default": "Your Account",
+      "label": "Account title"
+    },
+    {
+      "type": "text",
+      "id": "content_orders_title",
+      "default": "Order history",
+      "label": "Order history"
+    },
+    {
+      "type": "text",
+      "id": "content_signup",
+      "default": "Sign Up",
+      "label": "Sign Up"
+    },
+    {
+      "type": "text",
+      "id": "content_signin",
+      "default": "Sign In",
+      "label": "Sign In"
+    },
+    {
+      "type": "text",
+      "id": "content_active_account",
+      "default": "Activate account",
+      "label": "Activate account"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Tpt - Breadcrumb"
+    },
+    {
+      "name": "Tpt - Breadcrumb Badges",
+      "settings": {
+        "show_as_badge": true,
+        "text_color": "#F2F0FF",
+        "link_color": "#B1AFFF",
+        "text_background": "#B1AFFF",
+        "link_background": "#F2F0FF",
+        "divider": "chevron",
+        "divider_color": "#979797"
+      }
+    }
+  ]
+} 
+{% endschema %}
