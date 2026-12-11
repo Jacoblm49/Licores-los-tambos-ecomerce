@@ -9,6 +9,40 @@
  */
 {
   "sections": {
+    "scale_reveal_hero": {
+      "type": "scale-reveal",
+      "blocks": {
+        "cta_btn": {
+          "type": "cta_button",
+          "settings": {
+            "text": "Explorar catálogo",
+            "url": "shopify://collections/all",
+            "style": "outline",
+            "text_color": "#ffffff",
+            "bg_color": "#000000"
+          }
+        }
+      },
+      "block_order": [
+        "cta_btn"
+      ],
+      "settings": {
+        "bg_image": "shopify://shop_images/MG_2454.jpg",
+        "bg_color": "#350909",
+        "overlay_color": "#000000",
+        "overlay_opacity": 80,
+        "heading": "Descubre lo excepcional",
+        "subheading": "Los mejores licores, cervezas artesanales y vinos seleccionados para ti.",
+        "heading_color": "#ffffff",
+        "heading_size": 72,
+        "subheading_size": 20,
+        "text_align": "center",
+        "text_position": "center",
+        "scale_initial": 72,
+        "radius_initial": 24,
+        "scroll_distance": 160
+      }
+    },
     "image_banner": {
       "type": "image-banner",
       "blocks": {
@@ -35,6 +69,7 @@
         "heading",
         "button"
       ],
+      "disabled": true,
       "settings": {
         "image": "shopify://shop_images/MG_2454.jpg",
         "image_overlay_opacity": 40,
@@ -77,6 +112,57 @@
         "padding_bottom": 36
       }
     },
+    "collection_list_VXrf3d": {
+      "type": "collection-list",
+      "blocks": {
+        "featured_collection_JCAYXM": {
+          "type": "featured_collection",
+          "settings": {
+            "collection": "cremas"
+          }
+        },
+        "featured_collection_rNjrfw": {
+          "type": "featured_collection",
+          "settings": {
+            "collection": "vinos"
+          }
+        },
+        "featured_collection_RUgXwG": {
+          "type": "featured_collection",
+          "settings": {
+            "collection": "cervezas"
+          }
+        },
+        "featured_collection_k7pacX": {
+          "type": "featured_collection",
+          "settings": {
+            "collection": "cafe-y-cacao"
+          }
+        }
+      },
+      "block_order": [
+        "featured_collection_JCAYXM",
+        "featured_collection_rNjrfw",
+        "featured_collection_RUgXwG",
+        "featured_collection_k7pacX"
+      ],
+      "custom_css": [
+        "h2 {margin: 0 auto;}"
+      ],
+      "name": "t:sections.collection-list.presets.name",
+      "settings": {
+        "title": "Descubre todos nuestros sabores",
+        "heading_size": "h1",
+        "image_ratio": "adapt",
+        "columns_desktop": 4,
+        "color_scheme": "scheme-5",
+        "show_view_all": true,
+        "columns_mobile": "2",
+        "swipe_on_mobile": true,
+        "padding_top": 36,
+        "padding_bottom": 36
+      }
+    },
     "1796859931c4cce2ac": {
       "type": "apps",
       "blocks": {
@@ -108,8 +194,10 @@
     }
   },
   "order": [
+    "scale_reveal_hero",
     "image_banner",
     "featured_collection",
+    "collection_list_VXrf3d",
     "1796859931c4cce2ac"
   ]
 }
