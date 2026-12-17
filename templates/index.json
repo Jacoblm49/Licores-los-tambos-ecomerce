@@ -60,8 +60,8 @@
         "banner_J8EHqP": {
           "type": "banner",
           "settings": {
-            "desktop_image": "shopify://shop_images/Banner1_Uva_Isabela_6e1b4aa6-672c-4550-a885-28d1d6d6d6c5.jpg",
-            "mobile_image": "shopify://shop_images/Banner2_Uva_Isabela.png",
+            "desktop_image": "shopify://shop_images/Banner1_Uva_Isabela.png",
+            "mobile_image": "shopify://shop_images/Banner2_Uva_Isabela_1.png",
             "link": "shopify://collections/all"
           }
         },
@@ -186,7 +186,7 @@
         "badge": "",
         "section_title": "Nuestro producto de temporada",
         "heading_size": "h3",
-        "section_subtitle": "",
+        "section_subtitle": "Descubre el ideal para esta temporada del año.",
         "color_scheme": "scheme-1",
         "padding_top": 44,
         "padding_bottom": 36
@@ -378,56 +378,132 @@
         "margin_bottom_mobile": 0
       }
     },
-    "collapsible_content_X3DXxb": {
-      "type": "collapsible-content",
+    "tsapb_d18ea5dc_pJEfYb": {
+      "type": "tsapb-d18ea5dc",
       "blocks": {
-        "collapsible_row_R3EgAM": {
-          "type": "collapsible_row",
+        "heading_DB9bBV": {
+          "type": "heading",
           "settings": {
-            "heading": "¿Hacen envios a todo Colombia?",
-            "icon": "none",
-            "row_content": "<p>Sí, hacemos envio a toda Colombia, el envio tarda entre <strong>4 - 8 dias habiles</strong> dependiendo de tu region</p>",
-            "page": ""
+            "title": "Preguntas Frecuentes de nuestros clientes"
           }
         },
-        "collapsible_row_GTtgdz": {
-          "type": "collapsible_row",
+        "question_h3JmC8": {
+          "type": "question",
           "settings": {
-            "heading": "¿Como son elaborados sus productos?",
-            "icon": "none",
-            "row_content": "<p>Todos nuestro productos son de origen natural, cultivados por la mano campesina del Oriente antioqueño, fermentados de forma natural y preparados por los mejores artesanos</p>",
-            "page": ""
+            "question": "&nbsp;¿Hacen envios a todo Colombia?&nbsp;",
+            "answer": "<p>Sí, hacemos envio a toda Colombia, el envio tarda entre <strong>4 - 8 dias habiles</strong> dependiendo de tu region</p>",
+            "buttonCheckbox": false,
+            "buttonLabel": "See more",
+            "buttonLink": "",
+            "buttonStyle": "filled",
+            "buttonTextColor": "#ffffff",
+            "buttonColor": "#222222",
+            "buttonSize": "medium",
+            "buttonCornerRadius": 4
           }
         },
-        "collapsible_row_LFeBkL": {
-          "type": "collapsible_row",
+        "question_jGMPft": {
+          "type": "question",
           "settings": {
-            "heading": "¿Tienen puntos de venta fisicos?",
-            "icon": "none",
-            "row_content": "<p>Sí, puedes encontrarnos en lugares fisicos tambien como en:<br/><strong>La Ceja del Tambo:</strong> toldos del parque sab - dom 8am - 9pm<br/><strong>Medellin; </strong>Distribuidora envigado Cll 23# 23A-41</p>",
-            "page": ""
+            "question": "&nbsp;¿Como son elaborados sus productos?&nbsp;",
+            "answer": "<p>Todos nuestro productos son de origen natural, cultivados por la mano campesina del Oriente antioqueño, fermentados de forma natural y preparados por los mejores artesanos</p>",
+            "buttonCheckbox": false,
+            "buttonLabel": "See more",
+            "buttonLink": "",
+            "buttonStyle": "filled",
+            "buttonTextColor": "#ffffff",
+            "buttonColor": "#222222",
+            "buttonSize": "medium",
+            "buttonCornerRadius": 4
+          }
+        },
+        "question_zHG6KT": {
+          "type": "question",
+          "settings": {
+            "question": "&nbsp;¿Tienen puntos de venta fisicos?&nbsp;",
+            "answer": "<p>Sí, puedes encontrarnos en lugares fisicos tambien como en:<br/><strong>La Ceja del Tambo:</strong> toldos del parque sab - dom 8am - 9pm<br/><strong>Medellin; </strong>Distribuidora envigado Cll 23# 23A-41</p>",
+            "buttonCheckbox": true,
+            "buttonLabel": "Ver más",
+            "buttonLink": "https://api.whatsapp.com/send/?phone=573054604331&text=%C2%A1Hola!+Me%20gustaria%20explorar%20el%20catalogo%20actual%20de%20licores",
+            "buttonStyle": "filled",
+            "buttonTextColor": "#ffffff",
+            "buttonColor": "#8B1C1C",
+            "buttonSize": "medium",
+            "buttonCornerRadius": 4
+          }
+        },
+        "question_NbkmAg": {
+          "type": "question",
+          "settings": {
+            "question": "&nbsp;¿Puedo ser distribuidor de Licores los tambos?&nbsp;",
+            "answer": "<p>Sí, puedes ser distribuidor aliado de Licores los tambos y trabajar con nosotros, para mas informacion comunicate a nuestro whatsapp +57 3054539782</p>",
+            "buttonCheckbox": true,
+            "buttonLabel": "WhatsApp",
+            "buttonLink": "https://api.whatsapp.com/send/?phone=573054604331&text=%C2%A1Hola!+Me%20gustaria%20explorar%20el%20catalogo%20actual%20de%20licores",
+            "buttonStyle": "filled",
+            "buttonTextColor": "#ffffff",
+            "buttonColor": "#8B1C1C",
+            "buttonSize": "medium",
+            "buttonCornerRadius": 4
+          }
+        },
+        "question_aNzWDc": {
+          "type": "question",
+          "settings": {
+            "question": "&nbsp;¿Puedo hacer compras al por mayor?&nbsp;",
+            "answer": "<p>Sí, puedes realizar una compra al por mayor, recibiendo descuentos por cada producto comprado que catalogo venta al por mayor. Consulta con un asesor en nuestro whatsapp +57 305 4604331</p>",
+            "buttonCheckbox": true,
+            "buttonLabel": "WhatsApp",
+            "buttonLink": "https://api.whatsapp.com/send/?phone=573054604331&text=%C2%A1Hola!+Me%20gustaria%20explorar%20el%20catalogo%20actual%20de%20licores",
+            "buttonStyle": "filled",
+            "buttonTextColor": "#ffffff",
+            "buttonColor": "#8B1C1C",
+            "buttonSize": "medium",
+            "buttonCornerRadius": 4
           }
         }
       },
       "block_order": [
-        "collapsible_row_R3EgAM",
-        "collapsible_row_GTtgdz",
-        "collapsible_row_LFeBkL"
+        "heading_DB9bBV",
+        "question_h3JmC8",
+        "question_jGMPft",
+        "question_zHG6KT",
+        "question_NbkmAg",
+        "question_aNzWDc"
       ],
-      "name": "t:sections.collapsible_content.presets.name",
+      "name": "❤️ Square: Frequently Asked Questions (FAQ)",
       "settings": {
-        "caption": "",
-        "heading": "Preguntas Frecuentes de nuestros clientes",
-        "heading_size": "h1",
-        "heading_alignment": "center",
-        "layout": "none",
-        "container_color_scheme": "scheme-1",
-        "color_scheme": "scheme-1",
-        "open_first_collapsible_row": true,
-        "image_ratio": "adapt",
-        "desktop_layout": "image_second",
-        "padding_top": 36,
-        "padding_bottom": 36
+        "questionSpacing": 12,
+        "corner_radius": 4,
+        "accordion_icon": "arrows",
+        "headingTextColor": "#222222",
+        "headingTextSize": "32",
+        "heading_style": "bold",
+        "headingAlignment": "center",
+        "questionTextColor": "#000000",
+        "questionTextSize": "16",
+        "question_text_style": "regular",
+        "questionBackgroundColor": "",
+        "answerTextColor": "#000000",
+        "answerTextSize": "14",
+        "answerBackgroundColor": "",
+        "section_background_style": "color",
+        "generalBackgroundColor": "",
+        "section_background_gradient": "linear-gradient(90deg, rgba(254, 217, 81, 1), rgba(255, 70, 199, 1) 100%)",
+        "section_background_animation": false,
+        "overlay_color": "#222222",
+        "overlay_opacity": 0,
+        "showLineSeparator": true,
+        "border_color": "#E5E2E2",
+        "spacing_type": "desktop",
+        "padding_top": 48,
+        "padding_bottom": 48,
+        "margin_top": 0,
+        "margin_bottom": 0,
+        "padding_top_mobile": 48,
+        "padding_bottom_mobile": 48,
+        "margin_top_mobile": 0,
+        "margin_bottom_mobile": 0
       }
     },
     "image_banner_nkKgV8": {
@@ -486,7 +562,7 @@
     "product_spotlight_YH8YKF",
     "tsapb_eacf7b38_x8mBfN",
     "tsapb_ce7789ea_gLwqaw",
-    "collapsible_content_X3DXxb",
+    "tsapb_d18ea5dc_pJEfYb",
     "image_banner_nkKgV8",
     "1796859931c4cce2ac"
   ]
