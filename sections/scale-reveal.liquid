@@ -1,126 +1,99 @@
 {%- liquid
-  assign scale_start  = section.settings.scale_initial | times: 1.0 | divided_by: 100.0
-  assign radius_start = section.settings.radius_initial
-  assign scroll_vh    = section.settings.scroll_distance
-  assign bg_image     = section.settings.bg_image
-  assign bg_color     = section.settings.bg_color
+  assign video         = section.settings.video
+  assign heading       = section.settings.heading
+  assign subheading    = section.settings.subheading
+  assign text_color    = section.settings.text_color
+  assign scroll_vh     = section.settings.scroll_distance
+  assign hold_vh       = section.settings.hold_after_video
+  assign cta_at        = section.settings.cta_appear_at
+  assign blur_max      = section.settings.blur_amount
   assign overlay_color = section.settings.overlay_color
-  assign overlay_max  = section.settings.overlay_opacity | times: 1.0 | divided_by: 100.0
-  assign heading      = section.settings.heading
-  assign subheading   = section.settings.subheading
-  assign heading_color = section.settings.heading_color
-  assign heading_size = section.settings.heading_size
-  assign sub_size     = section.settings.subheading_size
-  assign text_align   = section.settings.text_align
-  assign text_pos     = section.settings.text_position
-
-  case text_pos
-    when 'center'
-      assign c_justify = 'center'
-      assign c_align   = 'center'
-    when 'center-left'
-      assign c_justify = 'center'
-      assign c_align   = 'flex-start'
-    when 'bottom-center'
-      assign c_justify = 'flex-end'
-      assign c_align   = 'center'
-    when 'bottom-left'
-      assign c_justify = 'flex-end'
-      assign c_align   = 'flex-start'
-    else
-      assign c_justify = 'center'
-      assign c_align   = 'center'
-  endcase
-
-  assign cta = section.blocks | where: 'type', 'cta_button' | first
+  assign overlay_max   = section.settings.overlay_opacity | times: 1.0 | divided_by: 100.0
 -%}
 
 {%- style -%}
 
-#sr-{{ section.id }} {
+#svp-{{ section.id }} {
   position: relative;
-  background: {{ bg_color }};
 }
 
-#sr-{{ section.id }} .sr-pin {
+#svp-{{ section.id }} .svp-sticky {
   position: sticky;
   top: 0;
   width: 100%;
   height: 100vh;
+  height: 100svh;
   overflow: hidden;
-  background: {{ bg_color }};
 }
 
-#sr-{{ section.id }} .sr-bg {
+#svp-{{ section.id }} .svp-video,
+#svp-{{ section.id }} .svp-placeholder {
   position: absolute;
   inset: 0;
-  transform-origin: center center;
-  transform: scale({{ scale_start }});
-  border-radius: {{ radius_start }}px;
-  overflow: hidden;
-  will-change: transform, border-radius;
-}
-
-#sr-{{ section.id }} .sr-bg img,
-#sr-{{ section.id }} .sr-bg svg {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center;
   display: block;
+  will-change: filter;
 }
 
-#sr-{{ section.id }} .sr-overlay {
+#svp-{{ section.id }} .svp-blur-overlay {
   position: absolute;
   inset: 0;
   background: {{ overlay_color }};
   opacity: 0;
   pointer-events: none;
-  will-change: opacity;
   z-index: 1;
+  will-change: opacity;
 }
 
-#sr-{{ section.id }} .sr-content {
+#svp-{{ section.id }} .svp-cta {
   position: absolute;
   inset: 0;
   z-index: 2;
   display: flex;
   flex-direction: column;
-  justify-content: {{ c_justify }};
-  align-items: {{ c_align }};
-  text-align: {{ text_align }};
+  align-items: center;
+  justify-content: center;
+  text-align: center;
   padding: clamp(2.4rem, 6vw, 5.6rem);
+  gap: 2rem;
+  opacity: 0;
   pointer-events: none;
-  gap: 1.4rem;
+  will-change: opacity, transform;
+  transform: translateY(2.4rem);
 }
 
-#sr-{{ section.id }} .sr-heading {
+#svp-{{ section.id }} .svp-heading {
   font-family: var(--font-heading-family, inherit);
   font-weight: var(--font-heading-weight, 700);
   font-style: var(--font-heading-style, normal);
-  font-size: clamp({{ heading_size | times: 0.38 | round }}px, {{ heading_size | times: 100.0 | divided_by: 1440 }}vw, {{ heading_size }}px);
+  font-size: clamp(2.8rem, 5.5vw, 7.2rem);
   line-height: 1.06;
   letter-spacing: -0.02em;
-  color: {{ heading_color }};
+  color: {{ text_color }};
   margin: 0;
-  opacity: 0;
-  transform: translateY(32px);
-  will-change: opacity, transform;
 }
 
-#sr-{{ section.id }} .sr-subheading {
+#svp-{{ section.id }} .svp-subheading {
   font-family: var(--font-body-family, inherit);
-  font-size: clamp({{ sub_size | times: 0.78 | round }}px, {{ sub_size | times: 100.0 | divided_by: 1440 }}vw, {{ sub_size }}px);
+  font-size: clamp(1.5rem, 2vw, 2rem);
   font-weight: 400;
   line-height: 1.55;
-  color: {{ heading_color }};
+  color: {{ text_color }};
   margin: 0;
-  opacity: 0;
-  transform: translateY(26px);
-  will-change: opacity, transform;
+  max-width: 60ch;
 }
 
-#sr-{{ section.id }} .sr-btn {
+#svp-{{ section.id }} .svp-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.2rem;
+  align-items: center;
+  justify-content: center;
+}
+
+#svp-{{ section.id }} .svp-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -131,35 +104,31 @@
   text-transform: uppercase;
   text-decoration: none;
   cursor: pointer;
-  pointer-events: auto;
-  opacity: 0;
-  transform: translateY(20px);
-  will-change: opacity, transform;
   transition: filter 0.22s ease;
   -webkit-tap-highlight-color: transparent;
 }
 
-#sr-{{ section.id }} .sr-btn:hover { filter: brightness(0.86); }
-#sr-{{ section.id }} .sr-btn:active { filter: brightness(0.74) scale(0.98); }
-#sr-{{ section.id }} .sr-btn:focus-visible {
-  outline: 2px solid {{ heading_color }};
+#svp-{{ section.id }} .svp-btn:hover { filter: brightness(0.86); }
+#svp-{{ section.id }} .svp-btn:active { filter: brightness(0.74); }
+#svp-{{ section.id }} .svp-btn:focus-visible {
+  outline: 2px solid {{ text_color }};
   outline-offset: 4px;
 }
 
-#sr-{{ section.id }} .sr-btn--solid {
+#svp-{{ section.id }} .svp-btn--solid {
   padding: 1.3rem 3.4rem;
   border-radius: var(--buttons-radius, 4px);
   border: 2px solid transparent;
 }
 
-#sr-{{ section.id }} .sr-btn--outline {
+#svp-{{ section.id }} .svp-btn--outline {
   padding: 1.2rem 3.2rem;
   border-radius: var(--buttons-radius, 4px);
   border: 2px solid currentColor;
   background: transparent !important;
 }
 
-#sr-{{ section.id }} .sr-btn--underline {
+#svp-{{ section.id }} .svp-btn--underline {
   padding: 0.3rem 0;
   border-bottom: 1.5px solid currentColor;
   background: transparent !important;
@@ -167,273 +136,288 @@
   letter-spacing: 0.06em;
 }
 
-#sr-{{ section.id }} .sr-spacer {
+#svp-{{ section.id }} .svp-spacer {
   display: block;
   width: 100%;
   height: 0;
 }
 
-/* ── Mobile ── */
-@media (max-width: 768px) {
-  #sr-{{ section.id }} .sr-pin {
+@media (prefers-reduced-motion: reduce) {
+  #svp-{{ section.id }} .svp-sticky {
     position: relative;
-    height: 100vh;
-    height: 100svh;
   }
-  #sr-{{ section.id }} .sr-bg {
-    transform: scale(1) !important;
-    border-radius: 0 !important;
-  }
-  #sr-{{ section.id }} .sr-overlay {
-    opacity: {{ overlay_max }} !important;
-  }
-  #sr-{{ section.id }} .sr-spacer {
+  #svp-{{ section.id }} .svp-spacer {
     display: none;
   }
-
-  @keyframes sr-fade-up-{{ section.id }} {
-    from { opacity: 0; transform: translateY(22px); }
-    to   { opacity: 1; transform: translateY(0); }
+  #svp-{{ section.id }} .svp-blur-overlay {
+    opacity: {{ overlay_max }};
   }
-
-  #sr-{{ section.id }}.sr--visible .sr-heading {
-    animation: sr-fade-up-{{ section.id }} 0.75s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-  }
-  #sr-{{ section.id }}.sr--visible .sr-subheading {
-    animation: sr-fade-up-{{ section.id }} 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.15s forwards;
-  }
-  #sr-{{ section.id }}.sr--visible .sr-btn {
-    animation: sr-fade-up-{{ section.id }} 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.3s forwards;
-  }
-}
-
-/* ── Reduced motion ── */
-@media (prefers-reduced-motion: reduce) {
-  #sr-{{ section.id }} .sr-bg {
-    transform: scale(1) !important;
-    border-radius: 0 !important;
-    transition: none !important;
-  }
-  #sr-{{ section.id }} .sr-overlay {
-    opacity: {{ overlay_max }} !important;
-  }
-  #sr-{{ section.id }} .sr-heading,
-  #sr-{{ section.id }} .sr-subheading,
-  #sr-{{ section.id }} .sr-btn {
+  #svp-{{ section.id }} .svp-cta {
     opacity: 1 !important;
     transform: none !important;
-    animation: none !important;
+    pointer-events: auto !important;
   }
 }
 
 {%- endstyle -%}
 
 <section
-  id="sr-{{ section.id }}"
-  class="sr-section"
-  aria-label="{{ heading | default: 'Hero' | escape }}"
-  data-sr-scroll="{{ scroll_vh }}"
-  data-sr-scale="{{ scale_start }}"
-  data-sr-radius="{{ radius_start }}"
-  data-sr-overlay-max="{{ overlay_max }}"
+  id="svp-{{ section.id }}"
+  aria-label="{{ heading | default: 'Video hero' | escape }}"
+  data-svp-scroll="{{ scroll_vh }}"
+  data-svp-hold="{{ hold_vh }}"
+  data-svp-cta-at="{{ cta_at }}"
+  data-svp-blur="{{ blur_max }}"
+  data-svp-overlay="{{ overlay_max }}"
 >
-  <div class="sr-pin" role="presentation">
+  <div class="svp-sticky">
 
-    <div class="sr-bg" data-sr-bg>
-      {%- if bg_image != blank -%}
-        {%- assign img_alt = bg_image.alt | escape -%}
-        {{ bg_image | image_url: width: 2400 | image_tag: loading: 'eager', fetchpriority: 'high', alt: img_alt, widths: '750, 1100, 1500, 2000, 2400' }}
-      {%- else -%}
-        {{ 'lifestyle-1' | placeholder_svg_tag }}
-      {%- endif -%}
-    </div>
+    {%- if video != blank -%}
+      <video
+        class="svp-video"
+        data-svp-video
+        muted
+        playsinline
+        preload="auto"
+        {%- if video.preview_image != blank -%}
+          poster="{{ video.preview_image | image_url: width: 1920 }}"
+        {%- endif -%}
+      >
+        {%- for source in video.sources -%}
+          <source src="{{ source.url }}" type="{{ source.mime_type }}">
+        {%- endfor -%}
+      </video>
+    {%- else -%}
+      {{- 'lifestyle-1' | placeholder_svg_tag: 'svp-placeholder' -}}
+    {%- endif -%}
 
-    <div class="sr-overlay" data-sr-overlay></div>
+    <div class="svp-blur-overlay" data-svp-overlay></div>
 
-    <div class="sr-content">
+    <div class="svp-cta" data-svp-cta>
       {%- if heading != blank -%}
-        <h2 class="sr-heading" data-sr-heading>{{ heading | escape }}</h2>
+        <h1 class="svp-heading">{{ heading | escape }}</h1>
       {%- endif -%}
       {%- if subheading != blank -%}
-        <p class="sr-subheading" data-sr-subheading>{{ subheading | escape }}</p>
+        <p class="svp-subheading">{{ subheading | escape }}</p>
       {%- endif -%}
-      {%- if cta != blank -%}
-        <a
-          href="{{ cta.settings.url }}"
-          class="sr-btn sr-btn--{{ cta.settings.style }}"
-          data-sr-btn
-          style="color: {{ cta.settings.text_color }}; background-color: {{ cta.settings.bg_color }};"
-          {{ cta.shopify_attributes }}
-        >
-          {{- cta.settings.text | escape -}}
-        </a>
+      {%- if section.blocks.size > 0 -%}
+        <div class="svp-buttons">
+          {%- for block in section.blocks -%}
+            {%- if block.type == 'cta_button' -%}
+              <a
+                href="{{ block.settings.url }}"
+                class="svp-btn svp-btn--{{ block.settings.style }}"
+                style="color: {{ block.settings.text_color }}; background-color: {{ block.settings.bg_color }};"
+                {{ block.shopify_attributes }}
+              >
+                {{- block.settings.text | escape -}}
+              </a>
+            {%- endif -%}
+          {%- endfor -%}
+        </div>
       {%- endif -%}
     </div>
 
   </div>
-  <div class="sr-spacer" data-sr-spacer></div>
+
+  <div class="svp-spacer" data-svp-spacer></div>
 </section>
 
 <script>
 (function () {
-  var sectionEl = document.getElementById('sr-{{ section.id }}');
-  if (!sectionEl) return;
+  'use strict';
 
-  function mapRange(v, inMin, inMax, outMin, outMax) {
-    var t = Math.max(0, Math.min(1, (v - inMin) / (inMax - inMin)));
-    return outMin + t * (outMax - outMin);
+  var section = document.getElementById('svp-{{ section.id }}');
+  if (!section) return;
+
+  var videoEl   = section.querySelector('[data-svp-video]');
+  var spacer    = section.querySelector('[data-svp-spacer]');
+  var overlayEl = section.querySelector('[data-svp-overlay]');
+  var ctaEl     = section.querySelector('[data-svp-cta]');
+
+  var scrollVh   = parseInt(section.dataset.svpScroll,  10) || 300;
+  var holdVh     = parseInt(section.dataset.svpHold,    10) || 60;
+  var ctaAtPct   = parseFloat(section.dataset.svpCtaAt)     || 70;
+  var blurMax    = parseFloat(section.dataset.svpBlur)       || 6;
+  var overlayMax = parseFloat(section.dataset.svpOverlay)    || 0.5;
+
+  /* Lerp factor para suavizar el currentTime del video.
+     0.12 → fluido sin ser lento; retrocede igual de suave al subir el scroll. */
+  var LERP = 0.12;
+
+  /* ── Helpers ── */
+  function clamp(v, lo, hi) { return v < lo ? lo : v > hi ? hi : v; }
+  function mapRange(v, i0, i1, o0, o1) {
+    return o0 + (o1 - o0) * clamp((v - i0) / (i1 - i0), 0, 1);
   }
-
-  function isMobile() {
-    return window.matchMedia('(max-width: 768px)').matches;
-  }
-
   function prefersReducedMotion() {
     return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   }
 
-  /* ── Mobile: simple IntersectionObserver fade-up ── */
-  function initMobile() {
-    var io = new IntersectionObserver(function (entries) {
-      if (entries[0].isIntersecting) {
-        sectionEl.classList.add('sr--visible');
-        io.disconnect();
-      }
-    }, { threshold: 0.2 });
-    io.observe(sectionEl);
-  }
+  /* ── Tamaños ── */
+  var sectionTop = 0;
+  function readTop() { sectionTop = section.getBoundingClientRect().top + window.scrollY; }
+  function scrubPx() { return window.innerHeight * scrollVh / 100; }
+  function holdPx()  { return window.innerHeight * holdVh  / 100; }
 
-  /* ── Desktop: scroll-driven scale reveal ── */
-  function initDesktop() {
-    var scrollVhPct  = parseInt(sectionEl.dataset.srScroll, 10) || 160;
-    var scaleStart   = parseFloat(sectionEl.dataset.srScale)      || 0.72;
-    var radiusStart  = parseFloat(sectionEl.dataset.srRadius)     || 24;
-    var overlayMax   = parseFloat(sectionEl.dataset.srOverlayMax) || 0.5;
-
-    var bg       = sectionEl.querySelector('[data-sr-bg]');
-    var overlay  = sectionEl.querySelector('[data-sr-overlay]');
-    var heading  = sectionEl.querySelector('[data-sr-heading]');
-    var sub      = sectionEl.querySelector('[data-sr-subheading]');
-    var btn      = sectionEl.querySelector('[data-sr-btn]');
-    var spacer   = sectionEl.querySelector('[data-sr-spacer]');
-
-    if (!bg || !spacer) return;
-
-    var scrollPx = Math.round(window.innerHeight * (scrollVhPct / 100));
-    spacer.style.height = scrollPx + 'px';
-
-    var rafId      = null;
-    var isVisible  = false;
-    var sectionTop = 0;
-
-    function readTop() {
-      sectionTop = sectionEl.getBoundingClientRect().top + window.scrollY;
-    }
+  function resize() {
+    if (spacer) spacer.style.height = (scrubPx() + holdPx()) + 'px';
     readTop();
-
-    function tick() {
-      if (!isVisible) { rafId = null; return; }
-
-      var scrolled  = window.scrollY - sectionTop;
-      var total     = window.innerHeight + scrollPx;
-      var progress  = Math.max(0, Math.min(1, scrolled / total));
-
-      /* Background: scale + radius */
-      bg.style.transform    = 'scale(' + mapRange(progress, 0, 0.9, scaleStart, 1).toFixed(5) + ')';
-      bg.style.borderRadius = mapRange(progress, 0, 0.75, radiusStart, 0).toFixed(2) + 'px';
-
-      /* Overlay darkens as image fills */
-      if (overlay) {
-        overlay.style.opacity = mapRange(progress, 0.05, 0.6, 0, overlayMax).toFixed(4);
-      }
-
-      /* Heading: aparece entre 20–55% del progreso */
-      if (heading) {
-        heading.style.opacity   = mapRange(progress, 0.20, 0.55, 0, 1).toFixed(4);
-        heading.style.transform = 'translateY(' + mapRange(progress, 0.20, 0.55, 32, 0).toFixed(2) + 'px)';
-      }
-
-      /* Subheading: aparece entre 30–65% */
-      if (sub) {
-        sub.style.opacity   = mapRange(progress, 0.30, 0.65, 0, 0.92).toFixed(4);
-        sub.style.transform = 'translateY(' + mapRange(progress, 0.30, 0.65, 26, 0).toFixed(2) + 'px)';
-      }
-
-      /* Botón: aparece entre 42–76% */
-      if (btn) {
-        btn.style.opacity   = mapRange(progress, 0.42, 0.76, 0, 1).toFixed(4);
-        btn.style.transform = 'translateY(' + mapRange(progress, 0.42, 0.76, 20, 0).toFixed(2) + 'px)';
-      }
-
-      rafId = requestAnimationFrame(tick);
-    }
-
-    var io = new IntersectionObserver(function (entries) {
-      isVisible = entries[0].isIntersecting;
-      if (isVisible) {
-        readTop();
-        if (!rafId) tick();
-      } else {
-        if (rafId) { cancelAnimationFrame(rafId); rafId = null; }
-      }
-    }, { rootMargin: '150px', threshold: [0, 0.5, 1] });
-
-    io.observe(sectionEl);
-
-    return function destroy() {
-      io.disconnect();
-      if (rafId) { cancelAnimationFrame(rafId); rafId = null; }
-      spacer.style.height = '0';
-    };
   }
 
-  /* ── Init ── */
-  if (prefersReducedMotion()) return;
+  /* ── Estado lerp ── */
+  var targetTime = 0; /* tiempo objetivo según scroll */
+  var lerpTime   = 0; /* tiempo interpolado que se aplica al video */
 
-  var destroy = null;
+  function snapLerp() {
+    /* Calcula la posición inicial sin animación de "ponerse al día" */
+    var sp = scrubPx();
+    var scrolled = Math.max(0, window.scrollY - sectionTop);
+    targetTime = clamp(scrolled / sp, 0, 1) * ((videoEl && videoEl.duration) || 0);
+    lerpTime   = targetTime;
+  }
 
+  /* ── Frame loop ── */
+  var rafId     = null;
+  var isVisible = false;
+
+  function tick() {
+    if (!isVisible) { rafId = null; return; }
+
+    var scrolled = window.scrollY - sectionTop;
+    var sp       = scrubPx();
+    var dur      = (videoEl && videoEl.duration) || 0;
+
+    /* Tiempo objetivo basado en scroll actual */
+    targetTime = clamp(scrolled / sp, 0, 1) * dur;
+
+    /* Lerp hacia el objetivo — suaviza adelante Y atrás sin saltos de frames */
+    lerpTime += (targetTime - lerpTime) * LERP;
+
+    /* Aplica al video solo cuando hay diferencia significativa */
+    if (videoEl && videoEl.readyState >= 1 && dur) {
+      var t = Math.max(0, Math.min(lerpTime, dur));
+      if (Math.abs(videoEl.currentTime - t) > 0.004) {
+        videoEl.currentTime = t;
+      }
+    }
+
+    /* CTA + overlay + blur — usa scroll real, no el tiempo lerpeado */
+    var ctaStart = sp * ctaAtPct / 100;
+    var ctaProg  = mapRange(scrolled, ctaStart, sp, 0, 1);
+
+    if (overlayEl) {
+      overlayEl.style.opacity = (ctaProg * overlayMax).toFixed(4);
+    }
+
+    if (videoEl && blurMax > 0) {
+      videoEl.style.filter = ctaProg > 0.01
+        ? 'blur(' + (ctaProg * blurMax).toFixed(2) + 'px)'
+        : '';
+    }
+
+    if (ctaEl) {
+      ctaEl.style.opacity       = ctaProg.toFixed(4);
+      ctaEl.style.transform     = 'translateY(' + mapRange(ctaProg, 0, 1, 24, 0).toFixed(1) + 'px)';
+      ctaEl.style.pointerEvents = ctaProg > 0.5 ? 'auto' : 'none';
+    }
+
+    rafId = requestAnimationFrame(tick);
+  }
+
+  /* ── IntersectionObserver: pausa RAF fuera de viewport ── */
+  var io = new IntersectionObserver(function (entries) {
+    isVisible = entries[0].isIntersecting;
+    if (isVisible) {
+      readTop();
+      if (!rafId) tick();
+    } else {
+      if (rafId) { cancelAnimationFrame(rafId); rafId = null; }
+    }
+  }, { rootMargin: '150px', threshold: [0, 0.5, 1] });
+
+  /* ── Init / destroy ── */
   function init() {
-    if (destroy) destroy();
-    destroy = isMobile() ? (initMobile(), null) : initDesktop();
+    if (prefersReducedMotion()) return;
+
+    if (videoEl) {
+      videoEl.pause();
+      /* Muestra el primer frame apenas carguen los metadatos */
+      videoEl.addEventListener('loadedmetadata', function () {
+        snapLerp();
+        if (videoEl.currentTime !== 0) videoEl.currentTime = lerpTime;
+      }, { once: true });
+      videoEl.currentTime = 0;
+    }
+
+    resize();
+    snapLerp();
+    window.addEventListener('resize', resize, { passive: true });
+    io.observe(section);
+  }
+
+  function destroy() {
+    io.disconnect();
+    window.removeEventListener('resize', resize);
+    if (rafId) { cancelAnimationFrame(rafId); rafId = null; }
+    if (spacer) spacer.style.height = '0';
+    targetTime = 0;
+    lerpTime   = 0;
   }
 
   init();
 
   /* ── Shopify theme editor ── */
   document.addEventListener('shopify:section:load', function (e) {
-    if (e.target.contains(sectionEl)) init();
+    if (e.target.contains(section)) { destroy(); init(); }
   });
   document.addEventListener('shopify:section:unload', function (e) {
-    if (e.target.contains(sectionEl) && destroy) destroy();
+    if (e.target.contains(section)) destroy();
   });
 })();
 </script>
 
 {% schema %}
 {
-  "name": "Scale Reveal Hero",
+  "name": "Video on Scroll",
   "tag": "section",
   "class": "section",
   "settings": [
     {
       "type": "header",
-      "content": "― Imagen ―"
+      "content": "― Video ―"
     },
     {
-      "type": "image_picker",
-      "id": "bg_image",
-      "label": "Imagen de fondo",
-      "info": "Recomendado: mínimo 2000px de ancho."
-    },
-    {
-      "type": "color",
-      "id": "bg_color",
-      "label": "Color de fondo (fallback)",
-      "default": "#0a0a0a"
+      "type": "video",
+      "id": "video",
+      "label": "Video",
+      "info": "Recomendado: MP4 horizontal, mínimo 1080p. Duración ideal: 10–30 s."
     },
     {
       "type": "header",
-      "content": "― Overlay ―"
+      "content": "― Contenido CTA ―"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Título (H1)",
+      "default": "Descubre lo excepcional"
+    },
+    {
+      "type": "textarea",
+      "id": "subheading",
+      "label": "Subtítulo",
+      "default": "Los mejores licores, cervezas artesanales y vinos seleccionados para ti."
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Color del texto",
+      "default": "#ffffff"
+    },
+    {
+      "type": "header",
+      "content": "― Overlay al aparecer el CTA ―"
     },
     {
       "type": "color",
@@ -451,124 +435,69 @@
       "default": 50
     },
     {
-      "type": "header",
-      "content": "― Contenido ―"
-    },
-    {
-      "type": "text",
-      "id": "heading",
-      "label": "Título",
-      "default": "Descubre lo excepcional"
-    },
-    {
-      "type": "text",
-      "id": "subheading",
-      "label": "Subtítulo",
-      "default": "Una experiencia diseñada para quienes aprecian lo extraordinario."
-    },
-    {
-      "type": "color",
-      "id": "heading_color",
-      "label": "Color del texto",
-      "default": "#ffffff"
-    },
-    {
       "type": "range",
-      "id": "heading_size",
-      "label": "Tamaño del título (px)",
-      "min": 32,
-      "max": 120,
-      "step": 4,
-      "default": 72
-    },
-    {
-      "type": "range",
-      "id": "subheading_size",
-      "label": "Tamaño del subtítulo (px)",
-      "min": 14,
-      "max": 40,
-      "step": 2,
-      "default": 20
-    },
-    {
-      "type": "select",
-      "id": "text_align",
-      "label": "Alineación del texto",
-      "options": [
-        { "value": "left",   "label": "Izquierda" },
-        { "value": "center", "label": "Centro" },
-        { "value": "right",  "label": "Derecha" }
-      ],
-      "default": "center"
-    },
-    {
-      "type": "select",
-      "id": "text_position",
-      "label": "Posición del contenido",
-      "options": [
-        { "value": "center",        "label": "Centro" },
-        { "value": "center-left",   "label": "Centro izquierda" },
-        { "value": "bottom-center", "label": "Inferior centro" },
-        { "value": "bottom-left",   "label": "Inferior izquierda" }
-      ],
-      "default": "center"
-    },
-    {
-      "type": "header",
-      "content": "― Animación ―"
-    },
-    {
-      "type": "range",
-      "id": "scale_initial",
-      "label": "Escala inicial de la imagen (%)",
-      "min": 50,
-      "max": 92,
-      "step": 2,
-      "default": 72,
-      "info": "Qué tan pequeña aparece la imagen antes del reveal. 72 = 72% del tamaño."
-    },
-    {
-      "type": "range",
-      "id": "radius_initial",
-      "label": "Radio de borde inicial (px)",
+      "id": "blur_amount",
+      "label": "Desenfoque del video al mostrar CTA (px)",
       "min": 0,
-      "max": 48,
-      "step": 4,
-      "default": 24,
-      "info": "Esquinas redondeadas al inicio; se aplanan al revelar."
+      "max": 20,
+      "step": 1,
+      "default": 6
+    },
+    {
+      "type": "header",
+      "content": "― Scroll ―"
     },
     {
       "type": "range",
       "id": "scroll_distance",
-      "label": "Distancia de scroll (%vh)",
-      "min": 80,
-      "max": 300,
+      "label": "Distancia de scroll para reproducir el video (%vh)",
+      "min": 100,
+      "max": 500,
       "step": 20,
-      "default": 160,
-      "info": "Cuánto scroll consume la animación completa, como porcentaje del alto de pantalla."
+      "default": 300,
+      "info": "Cuánto scroll consume la reproducción completa del video."
+    },
+    {
+      "type": "range",
+      "id": "cta_appear_at",
+      "label": "El CTA aparece cuando el scroll lleva... (%)",
+      "min": 40,
+      "max": 90,
+      "step": 5,
+      "default": 70,
+      "info": "Porcentaje del scroll al que el CTA empieza a aparecer sobre el video."
+    },
+    {
+      "type": "range",
+      "id": "hold_after_video",
+      "label": "Pausa extra con CTA visible (%vh)",
+      "min": 20,
+      "max": 150,
+      "step": 10,
+      "default": 60,
+      "info": "Scroll adicional con el CTA completamente visible antes de seguir navegando."
     }
   ],
   "blocks": [
     {
       "type": "cta_button",
       "name": "Botón CTA",
-      "limit": 1,
       "settings": [
         {
           "type": "text",
           "id": "text",
           "label": "Texto del botón",
-          "default": "Explorar"
+          "default": "Explorar catálogo"
         },
         {
           "type": "url",
           "id": "url",
-          "label": "Enlace del botón"
+          "label": "Enlace"
         },
         {
           "type": "select",
           "id": "style",
-          "label": "Estilo del botón",
+          "label": "Estilo",
           "options": [
             { "value": "solid",    "label": "Relleno" },
             { "value": "outline",  "label": "Contorno" },
@@ -593,8 +522,8 @@
   ],
   "presets": [
     {
-      "name": "Scale Reveal Hero",
-      "category": "Hero",
+      "name": "Video on Scroll",
+      "category": "Video",
       "blocks": [
         { "type": "cta_button" }
       ]

@@ -1,0 +1,283 @@
+{% schema %}
+{
+  "name": "Yeicob Slider Image2",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "auto_rotate",
+      "label": "Activar rotación automática",
+      "default": true
+    },
+    {
+  "type": "text",
+  "id": "button_1_text",
+  "label": "Botón 1 - Texto"
+},
+{
+  "type": "url",
+  "id": "button_1_link",
+  "label": "Botón 1 - Link"
+},
+{
+  "type": "text",
+  "id": "button_2_text",
+  "label": "Botón 2 - Texto"
+},
+{
+  "type": "url",
+  "id": "button_2_link",
+  "label": "Botón 2 - Link"
+}
+  ],
+  "blocks": [
+    {
+      "type": "banner",
+      "name": "Banner",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "desktop_image",
+          "label": "Imagen para escritorio"
+        },
+        {
+          "type": "image_picker",
+          "id": "mobile_image",
+          "label": "Imagen para móviles"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Enlace del banner"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "YeicobSliderImage2",
+      "category": "Custom-ycb",
+      "blocks": [
+        {
+          "type": "banner"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}
+
+<!-- Carga de Swiper JS desde CDN -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+
+<div class="ycb-slider-section-{{ section.id }}">
+
+ <div class="ycb-cta-buttons-{{ section.id }}">
+    {% if section.settings.button_1_text != blank %}
+      <a href="{{ section.settings.button_1_link | default: '#' }}" target="_blank" class="ycb-cta-btn ycb-cta-btn-1">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-tabler icons-tabler-outline icon-tabler-brand-whatsapp">
+          <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+          <path d="M3 21l1.65 -3.8a9 9 0 1 1 3.4 2.9l-5.05 .9" />
+          <path d="M9 10a.5 .5 0 0 0 1 0v-1a.5 .5 0 0 0 -1 0v1a5 5 0 0 0 5 5h1a.5 .5 0 0 0 0 -1h-1a.5 .5 0 0 0 0 1" />
+        </svg>
+        {{ section.settings.button_1_text }}
+      </a>
+    {% endif %}
+    {% if section.settings.button_2_text != blank %}
+      <a href="{{ section.settings.button_2_link | default: '#' }}" target="_blank" class="ycb-cta-btn ycb-cta-btn-2">
+        {{ section.settings.button_2_text }}
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-tabler icons-tabler-outline icon-tabler-download"><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2 -2v-2" /><path d="M7 11l5 5l5 -5" /><path d="M12 4l0 12" /></svg>
+      </a>
+    {% endif %}
+  </div>
+
+  <div class="swiper ycb-swiper-{{ section.id }}">
+    <div class="swiper-wrapper">
+      {% for block in section.blocks %}
+        <div class="swiper-slide ycb-slider-slide2" {{ block.shopify_attributes }}>
+          {%- assign link = block.settings.link | strip -%}
+          {% if link != "" %}
+            <a href="{{ link }}" target="_blank" style="display: block; width: 100%;">
+              <picture class="ycb-picture">
+                <!-- Imagen para Desktop -->
+                <source class="ycb-picture-source" media="(min-width: 750px)" srcset="{{ block.settings.desktop_image | image_url: width: 3000 }} 2000w">
+                <!-- Imagen para Mobile -->
+                <img class="ycb-picture-img" src="{{ block.settings.mobile_image | image_url: width: 600 }}" alt="Banner">
+              </picture>
+            </a>
+          {% else %}
+            <picture class="ycb-picture">
+              <!-- Imagen para Desktop -->
+              <source class="ycb-picture-source" media="(min-width: 750px)" srcset="{{ block.settings.desktop_image | image_url: width: 3000 }} 2000w">
+              <!-- Imagen para Mobile -->
+              <img class="ycb-picture-img" src="{{ block.settings.mobile_image | image_url: width: 600 }}" alt="Banner">
+            </picture>
+          {% endif %}
+        </div>
+      {% endfor %}
+    </div>
+
+    <!-- Botones circulares para navegación -->
+    {% if section.blocks.size > 1 %}
+      <div class="swiper-pagination ycb-swiper-pagination-{{ section.id }}"></div>
+    {% endif %}
+  </div>
+</div>
+
+<style>
+  /* Full-bleed: escapa el contenedor del tema y ocupa 100vw siempre */
+  .ycb-slider-section-{{ section.id }} {
+    position: relative;
+    overflow: hidden;
+    width: 100vw;
+    left: 50%;
+    right: 50%;
+    margin-left: -50vw;
+    margin-right: -50vw;
+  }
+
+  .ycb-swiper-{{ section.id }} {
+    width: 100%;
+    position: relative;
+  }
+
+  .ycb-slider-slide2 {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .ycb-picture {
+    display: block;
+    width: 100%;
+  }
+
+  .ycb-picture-img {
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+    display: block;
+  }
+
+
+  /* Personalización de los Dots (Paginación Swiper) */
+  .ycb-swiper-pagination-{{ section.id }} {
+    bottom: 20px !important;
+  }
+
+  .ycb-swiper-pagination-{{ section.id }} .swiper-pagination-bullet {
+    width: 12px;
+    height: 12px;
+    margin: 0 5px !important;
+    background-color: #ffffffa8;
+    opacity: 1;
+    transition: all 0.3s ease;
+  }
+
+  .ycb-swiper-pagination-{{ section.id }} .swiper-pagination-bullet-active {
+    background-color: #ffffff;
+  }
+
+  .ycb-cta-buttons-{{ section.id }} {
+  position: absolute;
+  left: clamp(12px, 3vw, 80px);
+  bottom: clamp(10px, 4vw,40px);
+  z-index: 2;
+  display: flex;
+  flex-direction: row;
+  gap: 40px;
+  pointer-events: none; /* el contenedor no bloquea clicks fuera de los botones */
+}
+
+.ycb-cta-btn {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  text-align: center;
+  text-decoration: none;
+  white-space: nowrap;
+  font-size: .8em;
+  padding: clamp(8px, 1.2vw, 14px) clamp(14px, 2.2vw, 26px);
+  border-radius: 40px;
+  background-color: #1f335f;
+  color: #ffffff;
+  font-family: 'Baloo 2', system-ui, 'Segoe UI', sans-serif;
+  font-weight: bold;
+  transition: all .3s ease-in-out;
+}
+
+.ycb-cta-btn-1{
+  background: #88d3f5;
+  color: #1f335f;
+}
+.ycb-cta-btn-2{
+  background: #00429e;
+  color: #88d3f5;
+}
+
+.ycb-cta-btn:hover {
+  transform: translateY(-4px);
+}
+
+@media screen and (max-width: 749px) {
+  .ycb-cta-buttons-{{ section.id }} {
+    flex-direction: column; /* en mobile van uno al lado del otro, no apilados */
+    gap: 8px;
+    left: clamp(32px, 3vw, 20px) !important;
+  }
+  .ycb-cta-btn {
+    font-size: 12px;
+    padding: 8px 12px;
+  }
+}
+</style>
+
+{%- assign enable_loop = false -%}
+{%- if section.blocks.size > 1 -%}
+  {%- assign enable_loop = true -%}
+{%- endif -%}
+
+<script>
+  (function() {
+    function initSwiper_{{ section.id | replace: '-', '_' }}() {
+      const swiperContainer = document.querySelector('.ycb-swiper-{{ section.id }}');
+      if (!swiperContainer) return;
+
+      if (swiperContainer.swiper) {
+        swiperContainer.swiper.destroy(true, true);
+      }
+
+      const autoRotate = {{ section.settings.auto_rotate | json }};
+
+      new Swiper(swiperContainer, {
+        direction: 'horizontal',
+        loop: {{ enable_loop | json }},
+        autoplay: autoRotate ? {
+          delay: 4000,
+          disableOnInteraction: false,
+          pauseOnMouseEnter: true,
+        } : false,
+        pagination: {
+          el: '.ycb-swiper-pagination-{{ section.id }}',
+          clickable: true,
+        },
+        slidesPerView: 1,
+        spaceBetween: 0,
+      });
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initSwiper_{{ section.id | replace: '-', '_' }});
+    } else {
+      initSwiper_{{ section.id | replace: '-', '_' }}();
+    }
+
+    document.addEventListener('shopify:section:load', function(event) {
+      if (event.detail.sectionId === '{{ section.id }}') {
+        initSwiper_{{ section.id | replace: '-', '_' }}();
+      }
+    });
+  })();
+</script>

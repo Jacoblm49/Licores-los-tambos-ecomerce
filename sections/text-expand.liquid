@@ -1,0 +1,516 @@
+{%- liquid
+  assign bg_image       = section.settings.bg_image
+  assign text_content   = section.settings.text_content
+  assign text_color     = section.settings.text_color
+  assign font_size      = section.settings.font_size
+  assign font_min       = font_size | times: 0.36 | round
+  assign font_vw        = font_size | times: 100.0 | divided_by: 1440.0 | round: 2
+  assign bg_dim         = section.settings.bg_dim_opacity | times: 0.01
+  assign scroll_vh      = section.settings.scroll_distance
+  assign anim_delay_ms  = section.settings.animation_delay | times: 100
+  assign letter_stagger = section.settings.letter_stagger
+-%}
+
+{%- style -%}
+
+/* ── @keyframes por instancia — evita colisiones ── */
+@keyframes tge-in-{{ section.id }} {
+  from {
+    opacity: 0;
+    transform: translateY(0.55em);
+    filter: blur(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0px);
+  }
+}
+
+/* ── Raíz ── */
+#tge-{{ section.id }} {
+  position: relative;
+}
+
+/* ── Área sticky 100 vh ── */
+#tge-{{ section.id }} .tge-sticky {
+  position: sticky;
+  top: 0;
+  width: 100%;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+/* ── Imagen de fondo ── */
+#tge-{{ section.id }} .tge-bg {
+  position: absolute;
+  inset: -8% 0;          /* margen para parallax sin bordes blancos */
+  will-change: transform;
+  z-index: 0;
+}
+
+#tge-{{ section.id }} .tge-bg img,
+#tge-{{ section.id }} .tge-bg svg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* ── Oscurecedor sobre la imagen ── */
+#tge-{{ section.id }} .tge-bg-dim {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, {{ bg_dim }});
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* ── Contenedor centrado del texto ── */
+#tge-{{ section.id }} .tge-text-wrap {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4vw;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* ── El texto en sí ── */
+#tge-{{ section.id }} .tge-text {
+  font-family: var(--font-heading-family, sans-serif);
+  font-weight: var(--font-heading-weight, 800);
+  font-style: var(--font-heading-style, normal);
+  font-size: clamp({{ font_min }}px, {{ font_vw }}vw, {{ font_size }}px);
+  line-height: 1;
+  letter-spacing: -0.025em;
+  text-transform: uppercase;
+  text-align: center;
+  color: {{ text_color }};
+  margin: 0;
+  /* inline-block + nowrap: el elemento mide exactamente su contenido
+     y nunca hace saltos de línea, sin importar el font-size que JS fije */
+  display: inline-block;
+  white-space: nowrap;
+  max-width: none;
+  transform-origin: center center;
+  will-change: transform;
+  user-select: none;
+}
+
+/* ── Letras individuales ── */
+#tge-{{ section.id }} .tge-char {
+  display: inline-block;
+  opacity: 0;
+  /* La animación real se dispara añadiendo .on + --char-delay por JS */
+}
+
+#tge-{{ section.id }} .tge-char.on {
+  animation: tge-in-{{ section.id }}
+    0.65s
+    cubic-bezier(0.22, 1, 0.36, 1)
+    var(--char-delay, 0s)
+    both;
+}
+
+/* Espacio entre palabras */
+#tge-{{ section.id }} .tge-char--space {
+  display: inline-block;
+  width: 0.4em;
+  opacity: 1; /* Los espacios son invisibles, no necesitan animación */
+}
+
+/* ── Cover del mismo color que el texto ──
+   Tapa huecos (counters, espacios entre letras) mientras el texto
+   llena la pantalla → el resultado final es la pantalla entera
+   del color del texto, sin dejar ver la imagen de fondo. ── */
+#tge-{{ section.id }} .tge-cover {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  background: {{ text_color }};
+  opacity: 0;
+  pointer-events: none;
+  will-change: opacity;
+}
+
+/* ── Spacer: da recorrido de scroll a la sección ── */
+#tge-{{ section.id }} .tge-spacer {
+  display: block;
+  width: 100%;
+  height: 0;
+}
+
+/* ── Mobile ── */
+@media (max-width: 749px) {
+  #tge-{{ section.id }} .tge-bg {
+    inset: 0;
+  }
+  #tge-{{ section.id }} .tge-text {
+    /* Fuente más pequeña en mobile; nowrap se mantiene siempre */
+    font-size: clamp({{ font_min }}px, 10.5vw, {{ font_size | times: 0.65 | round }}px);
+  }
+}
+
+/* ── Reduced motion: sin animaciones, todo inmediato ── */
+@media (prefers-reduced-motion: reduce) {
+  #tge-{{ section.id }} .tge-char {
+    opacity: 1 !important;
+    transform: none !important;
+    animation: none !important;
+    filter: none !important;
+  }
+  #tge-{{ section.id }} .tge-cover {
+    transition: opacity 0.4s ease !important;
+  }
+  #tge-{{ section.id }} .tge-text {
+    will-change: auto;
+    transform: none !important;
+  }
+}
+
+{%- endstyle -%}
+
+<section
+  id="tge-{{ section.id }}"
+  aria-label="{{ text_content | escape }}"
+  data-tge-scroll="{{ scroll_vh }}"
+  data-tge-delay="{{ anim_delay_ms }}"
+  data-tge-stagger="{{ letter_stagger }}"
+>
+  <div class="tge-sticky">
+
+    <div class="tge-bg" data-tge-bg>
+      {%- if bg_image != blank -%}
+        {{ bg_image | image_url: width: 2400 | image_tag:
+          loading: 'eager',
+          fetchpriority: 'high',
+          widths: '750, 1100, 1500, 1900, 2400',
+          alt: bg_image.alt | default: '' | escape
+        }}
+      {%- else -%}
+        {{- 'lifestyle-1' | placeholder_svg_tag -}}
+      {%- endif -%}
+    </div>
+
+    <div class="tge-bg-dim"></div>
+
+    <div class="tge-text-wrap">
+      <p class="tge-text" data-tge-text>{{- text_content | escape -}}</p>
+    </div>
+
+    <div class="tge-cover" data-tge-cover></div>
+
+  </div>
+
+  <div class="tge-spacer" data-tge-spacer></div>
+</section>
+
+<script>
+(function () {
+  'use strict';
+
+  var root    = document.getElementById('tge-{{ section.id }}');
+  if (!root) return;
+
+  var bgEl    = root.querySelector('[data-tge-bg]');
+  var textEl  = root.querySelector('[data-tge-text]');
+  var coverEl = root.querySelector('[data-tge-cover]');
+  var spacer  = root.querySelector('[data-tge-spacer]');
+
+  var scrollVh  = parseInt(root.dataset.tgeScroll,  10) || 220;
+  var animDelay = parseInt(root.dataset.tgeDelay,   10) || 1000;
+  var letterGap = parseInt(root.dataset.tgeStagger, 10) || 55;
+
+  var LERP_FAST   = 0.11;
+  var LERP_SCALE  = 0.09;
+  var COVER_START = 0.62;
+  var PARALLAX_PX = 22;
+
+  function clamp(v, lo, hi) { return v < lo ? lo : v > hi ? hi : v; }
+  function mapRange(v, i0, i1, o0, o1) {
+    return o0 + (o1 - o0) * clamp((v - i0) / (i1 - i0), 0, 1);
+  }
+  function prefersReducedMotion() {
+    return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  }
+
+  /* ── Split texto en spans ── */
+  var chars = [];
+  (function splitText() {
+    var raw = textEl.textContent.trim();
+    textEl.setAttribute('aria-label', raw);
+    textEl.innerHTML = '';
+    raw.split('').forEach(function (ch) {
+      var span = document.createElement('span');
+      span.setAttribute('aria-hidden', 'true');
+      if (ch === ' ') {
+        span.className = 'tge-char tge-char--space';
+        span.innerHTML = '&nbsp;';
+      } else {
+        span.className = 'tge-char';
+        span.textContent = ch;
+        chars.push(span);
+      }
+      textEl.appendChild(span);
+    });
+  })();
+
+  /* ── Animación de letras ── */
+  var lettersStarted = false;
+  function animateLetters() {
+    if (lettersStarted) return;
+    lettersStarted = true;
+    if (prefersReducedMotion()) {
+      chars.forEach(function (s) { s.style.opacity = '1'; });
+      return;
+    }
+    chars.forEach(function (s, i) {
+      s.style.setProperty('--char-delay', (i * letterGap / 1000).toFixed(3) + 's');
+    });
+    requestAnimationFrame(function () {
+      chars.forEach(function (s) { s.classList.add('on'); });
+    });
+  }
+
+  /* ── maxScale + fuente nítida ──────────────────────────────────────
+     Técnica: en lugar de ampliar pixels, se renderiza la fuente al
+     tamaño MÁXIMO final desde el inicio, y se escala hacia abajo.
+     El browser nunca hace upscale de rasterizado → siempre nítido.
+     Al llegar al scroll final, scale(1) = fuente en su tamaño nativo.
+  ─────────────────────────────────────────────────────────────────── */
+  var maxScale = 10;
+
+  function calcMaxScale() {
+    /* Limpia el inline font-size para leer el valor CSS natural */
+    textEl.style.fontSize = '';
+
+    var naturalPx = parseFloat(window.getComputedStyle(textEl).fontSize);
+    var tw = textEl.offsetWidth;
+    var th = textEl.offsetHeight;
+
+    if (!tw || !th || !naturalPx) {
+      maxScale = 10;
+      textEl.style.fontSize = ((naturalPx || 88) * maxScale).toFixed(2) + 'px';
+      return;
+    }
+
+    var vw = window.innerWidth;
+    var vh = window.innerHeight;
+    maxScale = Math.max(vw / tw, vh / th) * 1.4;
+
+    /* Fija el font-size al tamaño máximo → alta resolución de renderizado */
+    textEl.style.fontSize = (naturalPx * maxScale).toFixed(2) + 'px';
+  }
+
+  /* Convierte lerpScale (rango 1→maxScale) al transform real (1/maxScale→1) */
+  function applyScale() {
+    textEl.style.transform = 'scale(' + (lerpScale / maxScale).toFixed(6) + ')';
+  }
+
+  /* ── Dimensiones ── */
+  var sectionTop = 0;
+  function readTop() { sectionTop = root.getBoundingClientRect().top + window.scrollY; }
+  function scrollPx() { return window.innerHeight * scrollVh / 100; }
+
+  function resize() {
+    if (spacer) spacer.style.height = scrollPx() + 'px';
+    readTop();
+    calcMaxScale();
+    applyScale(); /* evita frame de salto visual tras resize */
+  }
+
+  /* ── Estado lerp ── */
+  var lerpProg  = 0;
+  var lerpScale = 1; /* empieza en 1, llega a maxScale */
+
+  function snapState() {
+    var scrolled = Math.max(0, window.scrollY - sectionTop);
+    lerpProg  = clamp(scrolled / scrollPx(), 0, 1);
+    lerpScale = 1 + (maxScale - 1) * Math.pow(lerpProg, 1.5);
+  }
+
+  /* ── Loop RAF ── */
+  var rafId     = null;
+  var isVisible = false;
+
+  function tick() {
+    if (!isVisible) { rafId = null; return; }
+
+    var scrolled   = Math.max(0, window.scrollY - sectionTop);
+    var sp         = scrollPx();
+    var rawProg    = clamp(scrolled / sp, 0, 1);
+
+    lerpProg  += (rawProg - lerpProg) * LERP_FAST;
+
+    var targetScale = 1 + (maxScale - 1) * Math.pow(lerpProg, 1.5);
+    lerpScale += (targetScale - lerpScale) * LERP_SCALE;
+
+    /* Scale aplicado como fracción del maxScale:
+       lerpScale=1 → scale(1/maxScale) = tamaño visual original
+       lerpScale=maxScale → scale(1) = fuente en su tamaño nativo, 100% nítida */
+    applyScale();
+
+    if (bgEl) {
+      bgEl.style.transform = 'translateY(' + (lerpProg * PARALLAX_PX).toFixed(2) + 'px)';
+    }
+
+    var coverOpacity = mapRange(lerpProg, COVER_START, 1.0, 0, 1);
+    if (coverEl) coverEl.style.opacity = coverOpacity.toFixed(4);
+
+    rafId = requestAnimationFrame(tick);
+  }
+
+  /* ── IntersectionObserver ── */
+  var io = new IntersectionObserver(function (entries) {
+    isVisible = entries[0].isIntersecting;
+    if (isVisible) {
+      readTop();
+      if (!rafId) tick();
+    } else {
+      if (rafId) { cancelAnimationFrame(rafId); rafId = null; }
+    }
+  }, { rootMargin: '120px', threshold: [0, 0.5, 1] });
+
+  /* ── Init ── */
+  function init() {
+    calcMaxScale();
+    resize();
+    snapState();
+    applyScale(); /* estado visual correcto antes del primer tick */
+    window.addEventListener('resize', resize, { passive: true });
+    setTimeout(animateLetters, animDelay);
+    io.observe(root);
+  }
+
+  function destroy() {
+    io.disconnect();
+    window.removeEventListener('resize', resize);
+    if (rafId) { cancelAnimationFrame(rafId); rafId = null; }
+    if (spacer) spacer.style.height = '0';
+    textEl.style.fontSize  = '';
+    textEl.style.transform = '';
+    lerpProg  = 0;
+    lerpScale = 1;
+  }
+
+  init();
+
+  document.addEventListener('shopify:section:load', function (e) {
+    if (!e.target.contains(root)) return;
+    lettersStarted = false;
+    destroy();
+    init();
+  });
+  document.addEventListener('shopify:section:unload', function (e) {
+    if (e.target.contains(root)) destroy();
+  });
+})();
+</script>
+
+{% schema %}
+{
+  "name": "Text Expand on Scroll",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "header",
+      "content": "― Imagen de fondo ―"
+    },
+    {
+      "type": "image_picker",
+      "id": "bg_image",
+      "label": "Imagen de fondo",
+      "info": "Recomendado: mínimo 2000 px de ancho, horizontal."
+    },
+    {
+      "type": "range",
+      "id": "bg_dim_opacity",
+      "label": "Oscurecer imagen (%)",
+      "min": 0,
+      "max": 80,
+      "step": 5,
+      "default": 25,
+      "info": "Mejora la legibilidad del texto sobre la imagen."
+    },
+    {
+      "type": "header",
+      "content": "― Texto ―"
+    },
+    {
+      "type": "text",
+      "id": "text_content",
+      "label": "Texto",
+      "default": "LICORES LOS TAMBOS",
+      "info": "Funciona mejor con palabras cortas o una frase breve."
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Color del texto",
+      "default": "#ffffff"
+    },
+    {
+      "type": "range",
+      "id": "font_size",
+      "label": "Tamaño de fuente base (px desktop)",
+      "min": 32,
+      "max": 200,
+      "step": 4,
+      "default": 88,
+      "info": "El texto escala automáticamente en mobile. Este es el tamaño antes del efecto de scroll."
+    },
+    {
+      "type": "header",
+      "content": "― Animación de letras ―"
+    },
+    {
+      "type": "range",
+      "id": "animation_delay",
+      "label": "Retraso antes de animar letras",
+      "min": 0,
+      "max": 40,
+      "step": 5,
+      "default": 10,
+      "info": "Valor × 100 ms. Ej: 10 = 1000 ms. Las letras empiezan a aparecer después de este tiempo."
+    },
+    {
+      "type": "range",
+      "id": "letter_stagger",
+      "label": "Intervalo entre letras (ms)",
+      "min": 20,
+      "max": 150,
+      "step": 5,
+      "default": 55,
+      "info": "Tiempo entre la aparición de cada letra. Más alto = efecto más lento."
+    },
+    {
+      "type": "header",
+      "content": "― Scroll ―"
+    },
+    {
+      "type": "range",
+      "id": "scroll_distance",
+      "label": "Distancia total de scroll para completar el efecto (%vh)",
+      "min": 100,
+      "max": 400,
+      "step": 20,
+      "default": 220,
+      "info": "Cuánto scroll se necesita para que el texto llene la pantalla y aparezca el relleno final."
+    }
+  ],
+  "blocks": [],
+  "presets": [
+    {
+      "name": "Text Expand on Scroll",
+      "category": "Hero"
+    }
+  ]
+}
+{% endschema %}

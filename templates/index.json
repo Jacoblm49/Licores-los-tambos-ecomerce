@@ -9,6 +9,20 @@
  */
 {
   "sections": {
+    "text_expand_hero": {
+      "type": "text-expand",
+      "disabled": true,
+      "settings": {
+        "bg_image": "shopify://shop_images/Brandbook_-_Paginas_internas.jpg",
+        "bg_dim_opacity": 80,
+        "text_content": "ORIGEN ARTESANAL",
+        "text_color": "#8b1c1c",
+        "font_size": 88,
+        "animation_delay": 10,
+        "letter_stagger": 55,
+        "scroll_distance": 100
+      }
+    },
     "scale_reveal_hero": {
       "type": "scale-reveal",
       "blocks": {
@@ -26,62 +40,83 @@
       "block_order": [
         "cta_btn"
       ],
+      "disabled": true,
       "settings": {
-        "bg_image": "shopify://shop_images/MG_2454.jpg",
-        "bg_color": "#350909",
-        "overlay_color": "#000000",
-        "overlay_opacity": 80,
+        "video": "shopify://files/videos/0_Glass_Wine_720x1280.mp4",
         "heading": "Descubre lo excepcional",
         "subheading": "Los mejores licores, cervezas artesanales y vinos seleccionados para ti.",
-        "heading_color": "#ffffff",
-        "heading_size": 72,
-        "subheading_size": 20,
-        "text_align": "center",
-        "text_position": "center",
-        "scale_initial": 72,
-        "radius_initial": 24,
-        "scroll_distance": 160
+        "text_color": "#ffffff",
+        "overlay_color": "#000000",
+        "overlay_opacity": 50,
+        "blur_amount": 6,
+        "scroll_distance": 300,
+        "cta_appear_at": 70,
+        "hold_after_video": 60
       }
     },
-    "image_banner": {
-      "type": "image-banner",
+    "yeicob_slider_image_H6hqJe": {
+      "type": "yeicob-slider-image",
       "blocks": {
-        "heading": {
-          "type": "heading",
+        "banner_J8EHqP": {
+          "type": "banner",
           "settings": {
-            "heading": "Una experiencia de sabor unica",
-            "heading_size": "h2"
+            "desktop_image": "shopify://shop_images/Banner1_Uva_Isabela_6e1b4aa6-672c-4550-a885-28d1d6d6d6c5.jpg",
+            "mobile_image": "shopify://shop_images/Banner2_Uva_Isabela.png",
+            "link": "shopify://collections/all"
           }
         },
-        "button": {
-          "type": "buttons",
+        "banner_RGFYJK": {
+          "type": "banner",
           "settings": {
-            "button_label_1": "Explorar catalogo",
-            "button_link_1": "shopify://collections/all",
-            "button_style_secondary_1": false,
-            "button_label_2": "",
-            "button_link_2": "",
-            "button_style_secondary_2": false
+            "desktop_image": "shopify://shop_images/Banner1_Cremas.jpg",
+            "mobile_image": "shopify://shop_images/Banner2_Uva_Isabela.png",
+            "link": "shopify://collections/cremas"
           }
         }
       },
       "block_order": [
-        "heading",
-        "button"
+        "banner_J8EHqP",
+        "banner_RGFYJK"
       ],
-      "disabled": true,
+      "name": "YeicobSliderImage2",
       "settings": {
-        "image": "shopify://shop_images/MG_2454.jpg",
-        "image_overlay_opacity": 40,
-        "image_height": "small",
-        "image_behavior": "ambient",
-        "desktop_content_position": "middle-center",
-        "desktop_content_alignment": "center",
-        "show_text_box": false,
-        "color_scheme": "scheme-5",
-        "stack_images_on_mobile": false,
-        "mobile_content_alignment": "center",
-        "show_text_below": false
+        "auto_rotate": true,
+        "button_1_text": "",
+        "button_1_link": "",
+        "button_2_text": "",
+        "button_2_link": ""
+      }
+    },
+    "featured_collection": {
+      "type": "featured-collection",
+      "custom_css": [
+        "h2 {width: auto; text-align: center; margin: 0 auto;}",
+        "ul {justify-content: center;}"
+      ],
+      "settings": {
+        "collection": "destacados",
+        "products_to_show": 25,
+        "title": "Productos destacados",
+        "heading_size": "h1",
+        "description": "",
+        "show_description": false,
+        "description_style": "body",
+        "columns_desktop": 5,
+        "enable_desktop_slider": true,
+        "full_width": false,
+        "show_view_all": false,
+        "view_all_style": "solid",
+        "color_scheme": "scheme-1",
+        "image_ratio": "portrait",
+        "image_shape": "default",
+        "show_secondary_image": true,
+        "show_vendor": false,
+        "show_rating": false,
+        "quick_add": "none",
+        "columns_mobile": "2",
+        "swipe_on_mobile": true,
+        "padding_top": 44,
+        "padding_bottom": 36
       }
     },
     "collection_list_VXrf3d": {
@@ -110,23 +145,31 @@
           "settings": {
             "collection": "cafe-y-cacao"
           }
+        },
+        "featured_collection_M4yzNN": {
+          "type": "featured_collection",
+          "settings": {
+            "collection": "el-patas"
+          }
         }
       },
       "block_order": [
         "featured_collection_JCAYXM",
         "featured_collection_rNjrfw",
         "featured_collection_RUgXwG",
-        "featured_collection_k7pacX"
+        "featured_collection_k7pacX",
+        "featured_collection_M4yzNN"
       ],
       "custom_css": [
-        "h2 {margin: 0 auto;}"
+        "h2 {margin: 0 auto;}",
+        ".collection-list-wrapper {background-image: url(\"https://cdn.shopify.com/s/files/1/0776/2899/7802/files/Bg_Image.png?v=1797295047\") !important; background-size: cover;}"
       ],
       "name": "t:sections.collection-list.presets.name",
       "settings": {
         "title": "Descubre todos nuestros sabores",
         "heading_size": "h1",
         "image_ratio": "adapt",
-        "columns_desktop": 4,
+        "columns_desktop": 5,
         "color_scheme": "scheme-5",
         "show_view_all": true,
         "columns_mobile": "2",
@@ -135,32 +178,273 @@
         "padding_bottom": 36
       }
     },
-    "featured_collection": {
-      "type": "featured-collection",
+    "product_spotlight_YH8YKF": {
+      "type": "product-spotlight",
+      "name": "Producto Spotlight",
       "settings": {
-        "collection": "todos",
-        "products_to_show": 25,
-        "title": "Productos destacados",
-        "heading_size": "h2",
-        "description": "",
-        "show_description": false,
-        "description_style": "body",
-        "columns_desktop": 5,
-        "enable_desktop_slider": true,
-        "full_width": false,
-        "show_view_all": false,
-        "view_all_style": "solid",
+        "product": "vino-de-uva-isabela",
+        "badge": "",
+        "section_title": "Nuestro producto de temporada",
+        "heading_size": "h3",
+        "section_subtitle": "",
         "color_scheme": "scheme-1",
-        "image_ratio": "portrait",
-        "image_shape": "default",
-        "show_secondary_image": true,
-        "show_vendor": false,
-        "show_rating": false,
-        "quick_add": "none",
-        "columns_mobile": "2",
-        "swipe_on_mobile": true,
         "padding_top": 44,
         "padding_bottom": 36
+      }
+    },
+    "tsapb_eacf7b38_x8mBfN": {
+      "type": "tsapb-eacf7b38",
+      "blocks": {
+        "caption_n63jaf": {
+          "type": "caption",
+          "settings": {
+            "caption": "Licores los Tambos",
+            "caption_size": "12",
+            "caption_weight": "400",
+            "caption_color": "#fbf6f6",
+            "caption_alternative_font": false,
+            "caption_font": "sans_serif_n4"
+          }
+        },
+        "heading_QHfzgf": {
+          "type": "heading",
+          "settings": {
+            "heading": "Origen Artesanal",
+            "heading_size": "32",
+            "heading_style": "bold",
+            "heading_color": "#ffffff",
+            "heading_alternative_font": false,
+            "heading_font": "sans_serif_n4",
+            "heading_background": "none",
+            "heading_background_color": "#f5f5f5",
+            "heading_background_gradient": "linear-gradient(to right, #fed951, #ff46c7)",
+            "heading_background_corner_style": "round"
+          }
+        },
+        "text_gQ6Kqj": {
+          "type": "text",
+          "settings": {
+            "description": "<p>Todos nuestros productos son 100% orgánicos. Sus ingredientes son extraídos de las mejores tierras del Oriente a tu casa.</p>",
+            "description_size": "16",
+            "description_color": "#ffffff",
+            "description_alternative_font": false,
+            "description_font": "sans_serif_n4"
+          }
+        },
+        "buttons_AfjmAV": {
+          "type": "buttons",
+          "settings": {
+            "buttons_size": "small",
+            "primary_button_behaviour": "link",
+            "primary_button_label": "Quiero conocer mas",
+            "primary_button_link": "",
+            "primary_button_style": "solid",
+            "primary_text_color": "#ffffff",
+            "primary_background_color": "#8b1c1c",
+            "primary_border_color": "#222222",
+            "primary_button_corner": 0,
+            "primary_new_tab": true,
+            "secondary_button_label": "",
+            "secondary_button_link": "",
+            "secondary_button_style": "solid",
+            "secondary_text_color": "#ffffff",
+            "secondary_background_color": "#222222",
+            "secondary_border_color": "#222222",
+            "secondary_button_corner": 0,
+            "secondary_new_tab": false
+          }
+        }
+      },
+      "block_order": [
+        "caption_n63jaf",
+        "heading_QHfzgf",
+        "text_gQ6Kqj",
+        "buttons_AfjmAV"
+      ],
+      "name": "❤️ Square: Text Overlap & Image",
+      "settings": {
+        "image_source": "upload",
+        "image": "shopify://shop_images/IMG_0074.jpg",
+        "image_url": "",
+        "aspect_ratio": "square",
+        "image_border": "none",
+        "image_border_color": "#8b1c1c",
+        "image_position": "left",
+        "image_mobile_position": "bellow",
+        "corner_radius": 20,
+        "text_alignment": "left",
+        "text_box_background_style": "gradient",
+        "text_box_background": "#ffffff",
+        "text_box_background_gradient": "linear-gradient(135deg, rgba(139, 28, 28, 1), rgba(74, 3, 3, 1) 100%)",
+        "text_box_opacity": 100,
+        "text_box_width": 56,
+        "text_box_height": "small",
+        "section_background_style": "color",
+        "section_background": "#f5f5f5",
+        "section_background_gradient": "linear-gradient(135deg, rgba(255, 180, 107, 1), rgba(255, 47, 158, 1) 100%)",
+        "enable_animation": false,
+        "overlay_color": "#222222",
+        "overlay_opacity": 20,
+        "layout_type": "desktop",
+        "section_width": 70,
+        "section_width_mobile": 90,
+        "section_max_width": "",
+        "padding_top": 80,
+        "padding_bottom": 80,
+        "margin_top": 40,
+        "margin_bottom": 40,
+        "padding_top_mobile": 40,
+        "padding_bottom_mobile": 40,
+        "margin_top_mobile": 20,
+        "margin_bottom_mobile": 20
+      }
+    },
+    "tsapb_ce7789ea_gLwqaw": {
+      "type": "tsapb-ce7789ea",
+      "blocks": {
+        "icon_gwCwdd": {
+          "type": "icon",
+          "settings": {
+            "icon_type": "icon",
+            "icon": "seedling",
+            "font_awesome": "",
+            "icon_image_corner_radius": 0,
+            "icon_title": "Eco-friendly",
+            "icon_description": "Nuestros envases y etiquetas son de materiales reciclados"
+          }
+        },
+        "icon_qTjKg7": {
+          "type": "icon",
+          "settings": {
+            "icon_type": "icon",
+            "icon": "shipping_fast",
+            "font_awesome": "",
+            "icon_image_corner_radius": 0,
+            "icon_title": "Envió Flash",
+            "icon_description": "Recibe entre 3 - 8 dias"
+          }
+        },
+        "icon_M8hNiX": {
+          "type": "icon",
+          "settings": {
+            "icon_type": "icon",
+            "icon": "route",
+            "font_awesome": "",
+            "icon_image_corner_radius": 0,
+            "icon_title": "Envios",
+            "icon_description": "Realizamos envios a toda Colombia"
+          }
+        }
+      },
+      "block_order": [
+        "icon_gwCwdd",
+        "icon_qTjKg7",
+        "icon_M8hNiX"
+      ],
+      "name": "❤️ Square: Value Icons",
+      "settings": {
+        "icon_color": "#222222",
+        "icon_size": 44,
+        "icon_title_size": "20",
+        "icon_title_color": "#222222",
+        "icon_description_size": "14",
+        "icon_description_color": "#222222",
+        "icons_per_row_desktop": 3,
+        "icons_mobile_layout": "2",
+        "space_between_icons": 24,
+        "space_between_rows": 64,
+        "space_between_rows_mobile": 40,
+        "heading": "Que nos ayuda a mejorar",
+        "heading_size": "32",
+        "heading_style": "regular",
+        "heading_alignment": "center",
+        "heading_color": "#350909",
+        "section_background_style": "color",
+        "section_background": "",
+        "section_background_gradient": "linear-gradient(to right, #fed951, #ff46c7)",
+        "section_background_animation": false,
+        "overlay_color": "#222222",
+        "overlay_opacity": 0,
+        "section_width": 100,
+        "section_max_width": "",
+        "spacing_type": "desktop",
+        "padding_top": 40,
+        "padding_bottom": 40,
+        "margin_top": 0,
+        "margin_bottom": 0,
+        "padding_top_mobile": 20,
+        "padding_bottom_mobile": 20,
+        "margin_top_mobile": 0,
+        "margin_bottom_mobile": 0
+      }
+    },
+    "collapsible_content_X3DXxb": {
+      "type": "collapsible-content",
+      "blocks": {
+        "collapsible_row_R3EgAM": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "¿Hacen envios a todo Colombia?",
+            "icon": "none",
+            "row_content": "<p>Sí, hacemos envio a toda Colombia, el envio tarda entre <strong>4 - 8 dias habiles</strong> dependiendo de tu region</p>",
+            "page": ""
+          }
+        },
+        "collapsible_row_GTtgdz": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "¿Como son elaborados sus productos?",
+            "icon": "none",
+            "row_content": "<p>Todos nuestro productos son de origen natural, cultivados por la mano campesina del Oriente antioqueño, fermentados de forma natural y preparados por los mejores artesanos</p>",
+            "page": ""
+          }
+        },
+        "collapsible_row_LFeBkL": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "¿Tienen puntos de venta fisicos?",
+            "icon": "none",
+            "row_content": "<p>Sí, puedes encontrarnos en lugares fisicos tambien como en:<br/><strong>La Ceja del Tambo:</strong> toldos del parque sab - dom 8am - 9pm<br/><strong>Medellin; </strong>Distribuidora envigado Cll 23# 23A-41</p>",
+            "page": ""
+          }
+        }
+      },
+      "block_order": [
+        "collapsible_row_R3EgAM",
+        "collapsible_row_GTtgdz",
+        "collapsible_row_LFeBkL"
+      ],
+      "name": "t:sections.collapsible_content.presets.name",
+      "settings": {
+        "caption": "",
+        "heading": "Preguntas Frecuentes de nuestros clientes",
+        "heading_size": "h1",
+        "heading_alignment": "center",
+        "layout": "none",
+        "container_color_scheme": "scheme-1",
+        "color_scheme": "scheme-1",
+        "open_first_collapsible_row": true,
+        "image_ratio": "adapt",
+        "desktop_layout": "image_second",
+        "padding_top": 36,
+        "padding_bottom": 36
+      }
+    },
+    "image_banner_nkKgV8": {
+      "type": "image-banner",
+      "name": "t:sections.image-banner.presets.name",
+      "settings": {
+        "image": "shopify://shop_images/Brandbook_-_Paginas_internas.jpg",
+        "image_overlay_opacity": 0,
+        "image_height": "medium",
+        "image_behavior": "none",
+        "desktop_content_position": "middle-center",
+        "desktop_content_alignment": "center",
+        "show_text_box": true,
+        "color_scheme": "",
+        "stack_images_on_mobile": true,
+        "mobile_content_alignment": "center",
+        "show_text_below": true
       }
     },
     "1796859931c4cce2ac": {
@@ -169,9 +453,9 @@
         "instafeed_app_block_wJ6exj": {
           "type": "shopify://apps/instafeed/blocks/app-block/c447db20-095d-4a10-9725-b5977662c9d5",
           "settings": {
-            "title": "",
+            "title": "Siguenos en @licores_lostambos",
             "title_color": "",
-            "title_size_v2": 0,
+            "title_size_v2": 12,
             "alignment": "center",
             "instafeed_margin_top": 0,
             "instafeed_margin_bottom": 0,
@@ -194,10 +478,16 @@
     }
   },
   "order": [
+    "text_expand_hero",
     "scale_reveal_hero",
-    "image_banner",
-    "collection_list_VXrf3d",
+    "yeicob_slider_image_H6hqJe",
     "featured_collection",
+    "collection_list_VXrf3d",
+    "product_spotlight_YH8YKF",
+    "tsapb_eacf7b38_x8mBfN",
+    "tsapb_ce7789ea_gLwqaw",
+    "collapsible_content_X3DXxb",
+    "image_banner_nkKgV8",
     "1796859931c4cce2ac"
   ]
 }
